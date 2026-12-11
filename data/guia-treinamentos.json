@@ -1,0 +1,58 @@
+{
+  "headline": ["Quem toca é", "a sua equipe."],
+  "intro": [
+    "Em um treinamento da Apito de Mestre, a primeira batida pode vir de alguém que nunca segurou um tamborim. Nossos músicos ensinam o toque, dividem o grupo por instrumentos e conduzem o ensaio até que as partes se encontrem.",
+    "Se você organiza uma convenção de vendas, um encontro de liderança ou a integração de duas áreas, comece pelo que o time precisa conversar. Esse objetivo orienta o formato e a conversa que vem depois da música."
+  ],
+  "heroImage": "treinamentos.webp",
+  "heroCaption": "Participantes experimentam a percussão em um treinamento da Apito ao ar livre.",
+  "formatsTitle": "O que sua equipe precisa praticar?",
+  "formats": [
+    {
+      "title": "Team building com bateria",
+      "text": "Para integrar pessoas que trabalham em áreas diferentes. Cada grupo aprende uma parte da música com um facilitador. Quando os naipes se juntam, a equipe precisa escutar os colegas e reconhecer o sinal de entrada para fazer a primeira apresentação.",
+      "path": "/dinamica-team-building-com-bateria-de-escola-de-samba/",
+      "image": "quem-vivencia-tamborim.webp"
+    },
+    {
+      "title": "Treinamento com samba",
+      "text": "Para quem quer trabalhar uma situação do cotidiano, como uma passagem de trabalho entre equipes. A vivência combina prática musical, reflexão em grupo e uma conversa sobre o que dá para aplicar na volta à empresa.",
+      "path": "/treinamento-com-samba-para-equipes/",
+      "image": "quem-vivencia.webp"
+    },
+    {
+      "title": "Palestra com Mestre Anselmo",
+      "text": "Para abrir uma conversa sobre liderança na convenção. Em “Seja o Mestre da Sua Vida”, Anselmo usa a bateria ao vivo e histórias de gestão para discutir como se conduz um grupo. Na atividade Roda da Vida, cada pessoa escolhe uma área em que deseja agir.",
+      "path": "/palestra-motivacional-para-empresas/",
+      "image": "quem-palestra-palco.webp"
+    }
+  ],
+  "story": {
+    "title": "Como uma convenção vira bateria",
+    "paragraphs": [
+      "Em um encontro da Algar Telecom, 750 participantes tocaram juntos em 30 minutos. O desafio era reunir as batidas de quem acabava de aprender e chegar a uma apresentação coletiva.",
+      "Em outra convenção de vendas da Algar, a música entrou em um roteiro mais longo. A equipe passou por recepção interativa, aquecimento e palestra antes de pegar os instrumentos. Depois da percussão, o grupo voltou a conversar sobre liderança e escuta. Para o seu evento, vale decidir quanto tempo dedicar à prática e o que discutir depois dela."
+    ],
+    "image": "hero.webp",
+    "caption": "Em uma vivência com a equipe da BASF, o cavaquinho acompanha os participantes.",
+    "link": {"label": "Ver a dinâmica e o caso da Algar", "path": "/dinamica-team-building-com-bateria-de-escola-de-samba/"}
+  },
+  "planning": {
+    "title": "Do objetivo do RH ao primeiro ensaio",
+    "steps": [
+      {"title": "Conte o desafio", "text": "O time está se conhecendo? Entrou uma nova liderança? Escolha uma situação que faça sentido colocar em discussão e diga em qual momento do encontro a atividade vai acontecer."},
+      {"title": "Ajuste o formato", "text": "Data, cidade, número de participantes e tempo de agenda ajudam a definir a condução. Para a bateria, a Apito e a produção também alinham a disposição do grupo, a sonorização e o espaço para os instrumentos."},
+      {"title": "Traga o ensaio para a rotina", "text": "Depois de tocar, vale perguntar ao grupo quem deu o sinal, como os colegas perceberam a mudança e onde isso acontece no trabalho. O RH pode levar uma dessas situações para a próxima conversa da equipe."}
+    ]
+  },
+  "faq": [
+    ["Quem nunca tocou consegue participar?", "Sim. Na vivência com bateria, um facilitador acompanha cada grupo e demonstra a batida. Os participantes ensaiam em partes antes de tocar todos juntos."],
+    ["Quanto tempo devo reservar para a bateria?", "A atividade musical parte de 60 minutos. O formato completo tem como referência 120 minutos e pode ser ajustado à agenda. Informe também o tempo disponível para a entrada dos participantes e a conversa de encerramento."],
+    ["Qual é o tamanho de grupo atendido?", "A dinâmica de bateria atende grupos de 5 a 1.100 pessoas. Na proposta, a equipe considera o número de participantes e o espaço disponível para dimensionar a formação."]
+  ],
+  "cta": {
+    "title": "Vamos montar o treinamento da sua equipe?",
+    "text": "Envie o objetivo do encontro, a cidade, a data em estudo e a quantidade de pessoas. Com essas informações, a equipe da Apito pode indicar uma experiência e preparar sua proposta.",
+    "label": "Pedir proposta de treinamento"
+  }
+}

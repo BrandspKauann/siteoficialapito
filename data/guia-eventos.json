@@ -1,0 +1,58 @@
+{
+  "headline": ["Seu evento", "entra em cena."],
+  "intro": [
+    "Uma convenção de vendas pode começar com a palavra da diretoria e terminar com a equipe inteira tocando. Uma premiação pede outra entrada, outra luz e espaço para ouvir o nome de quem vai subir ao palco. Que momento você está preparando?",
+    "Na Apito de Mestre, você pode escolher a atração musical, a sonorização e os recursos de imagem a partir do roteiro do seu evento. Conte para quem é o encontro e o que você quer que aconteça na sala. A equipe ajuda a transformar essa ideia em uma proposta."
+  ],
+  "heroImage": "eventos.webp",
+  "heroCaption": "A bateria da Apito no palco de um evento corporativo da Cisco.",
+  "formatsTitle": "O que seu encontro pede?",
+  "formats": [
+    {
+      "title": "Convenções e encontros",
+      "text": "Para reunir um time comercial, receber parceiros ou celebrar uma meta, escolha como o público participa. Uma roda de samba acompanha o encontro de perto. Uma vivência com instrumentos convida a equipe a tocar. A bateria pode fazer uma entrada curta no ponto alto do roteiro.",
+      "path": "/evento-corporativo/",
+      "image": "convencao.webp"
+    },
+    {
+      "title": "Som, luz e imagem",
+      "text": "A última fileira precisa ouvir as falas e enxergar a apresentação. A disposição das cadeiras, o tamanho da sala e as entradas musicais ajudam a definir microfones, caixas, iluminação e painel de LED. Compartilhe a estrutura que o local já oferece para dimensionarmos a proposta.",
+      "path": "/estrutura-audiovisual/",
+      "image": "experiencia.webp"
+    },
+    {
+      "title": "Uma música para a marca",
+      "text": "Uma frase da campanha pode virar refrão. A Apito compõe jingles, músicas institucionais e sambas a partir da história da sua empresa. Você compartilha as referências, acompanha a composição e pode pedir ajustes na letra e no arranjo antes da gravação.",
+      "path": "/composicoes/",
+      "image": "hero.webp"
+    }
+  ],
+  "story": {
+    "title": "Da premiação à pista.",
+    "paragraphs": [
+      "Imagine o encerramento de uma convenção. Enquanto a diretoria anuncia os premiados, o foco está na voz e na luz do palco. Depois da última homenagem, o mestre dá o sinal, os ritmistas entram e os convidados passam da plateia para a pista.",
+      "O DJ pode receber o público, fazer a passagem entre as atrações e assumir a música depois do show. Para montar essa sequência, vale marcar no roteiro quem dá o sinal de entrada, onde os músicos aguardam e quanto tempo a pista fica aberta."
+    ],
+    "image": "batucada.webp",
+    "caption": "Porta-bandeira e ritmistas apresentam o samba em um salão de eventos.",
+    "link": {"label": "Conheça as opções de DJ, som e luz", "path": "/dj-profissional-som-e-luz/"}
+  },
+  "planning": {
+    "title": "Como a proposta ganha forma.",
+    "steps": [
+      {"title": "Começamos pelo público", "text": "É uma convenção interna, um lançamento para clientes ou uma festa para parceiros? Diga quem estará na sala, quantas pessoas são esperadas e qual mensagem deve acompanhar o público depois do encontro."},
+      {"title": "Lemos o roteiro com você", "text": "A recepção, as falas e as atrações têm necessidades diferentes. Com os horários em mãos, fica mais fácil escolher o repertório, reservar a passagem de som e decidir o momento de entrada da bateria ou do DJ."},
+      {"title": "Combinamos a estrutura", "text": "Data, cidade, local e ficha técnica orientam a escolha dos equipamentos. A equipe consegue indicar o que aproveitar do espaço e detalhar na proposta os serviços artísticos e técnicos escolhidos para o evento."}
+    ]
+  },
+  "faq": [
+    ["Posso contratar só a atração ou só o audiovisual?", "Sim. Você pode pedir uma proposta para o show, para DJ com som e luz ou para a estrutura audiovisual. Se já tiver fornecedores, informe quais serviços eles vão entregar para a equipe delimitar o que entra no orçamento."],
+    ["E se o hotel ou resort já tiver palco e sonorização?", "Envie a ficha técnica do salão ou o contato da produção local. A equipe pode conferir com você os microfones, o sistema de som, o espaço de circulação e a posição do painel antes de indicar equipamentos adicionais."],
+    ["O que preciso enviar para pedir uma proposta?", "Informe a cidade, a data ou período previsto, o número aproximado de convidados e o objetivo do encontro. Se já houver uma programação, inclua os horários das falas, intervalos e atrações. Mesmo um primeiro esboço ajuda a escolher o formato."]
+  ],
+  "cta": {
+    "title": "Vamos montar o roteiro do seu evento?",
+    "text": "Envie a ideia do encontro, a cidade e a estimativa de público. A equipe comercial da Apito ajuda a escolher as atrações e a estrutura para esse dia.",
+    "label": "Pedir proposta para meu evento"
+  }
+}

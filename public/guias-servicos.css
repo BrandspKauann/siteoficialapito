@@ -1,0 +1,61 @@
+.sg .qs-intro h1 {
+  max-width: 13ch;
+  font-size: clamp(3.2rem, 5.35vw, 6rem);
+  text-wrap: balance;
+}
+.sg .qs-hero { grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr) }
+.sg .qs-intro p { max-width: 52ch }
+.sg-cover img, .sg-story img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.47;
+  object-fit: cover;
+  object-position: center 43%;
+  border-radius: 3px;
+}
+.sg-cover figcaption, .sg-story figcaption {
+  padding: .65rem 0 .1rem .85rem;
+  border-left: 2px solid var(--ap-red);
+  color: var(--qs-muted);
+  font-size: .85rem;
+  line-height: 1.45;
+}
+.sg-contents { color: white; background: var(--qs-ink); border-top: 3px solid var(--ap-red) }
+.sg-contents > div { display: flex; align-items: center; flex-wrap: wrap; gap: 0 clamp(.85rem, 3.4vw, 3.8rem) }
+.sg-contents a { display: inline-flex; align-items: center; min-height: 54px; color: white; font-weight: 650; text-decoration: none }
+.sg-contents a:hover { text-decoration: underline; text-decoration-color: #ff8292; text-underline-offset: 6px }
+.sg-contents a:focus-visible, .sg-cta a:focus-visible { outline-color: white; outline-offset: 2px }
+.sg .qs-work { padding-block: var(--qs-space) }
+.sg .qs-formats img { aspect-ratio: 1.65 }
+.sg-more { margin-top: clamp(2rem,4vw,4rem); border-top: 1px solid var(--qs-line); padding-top: 1.2rem }
+.sg-more ul { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 1.5rem }
+.sg-more a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 47px; border-bottom: 1px solid var(--qs-line); color: var(--qs-ink); text-decoration: none; font-weight: 600 }
+.sg-more a span { color: var(--ap-red) }
+.sg-more a:hover { text-decoration: underline; text-underline-offset: 3px }
+.sg-story { background: var(--qs-paper); padding-block: clamp(2.8rem,5vw,5.4rem) }
+.sg-story-inner { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(2rem,5.75vw,6rem); align-items: center }
+.sg-story h2 { max-width: 18ch; margin-bottom: 1rem }
+.sg-story p { max-width: 56ch }
+.sg-story .qs-link { display: inline-block; margin-top: 1.3rem }
+.sg-cta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(1.6rem,4vw,4.2rem); margin-bottom: var(--qs-space); background: var(--qs-ink); border-left: 4px solid var(--ap-red); border-radius: 3px }
+.sg-cta h2 { color: white; max-width: 23ch }
+.sg-cta p { color: #e0e0e0; max-width: 60ch; margin-top: .9rem }
+.sg-cta .qs-button { flex-shrink: 0 }
+.sg-cta .qs-button:hover { color: var(--qs-ink); background: #fff }
+@media (max-width: 900px) {
+  .sg-more ul { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .sg-cta { flex-direction: column; align-items: start }
+}
+@media (max-width: 760px) {
+  .sg .qs-hero, .sg-story-inner { grid-template-columns: minmax(0,1fr) }
+  .sg .qs-intro h1 { font-size: clamp(2.8rem,10vw,4.7rem) }
+  .sg-cover img { aspect-ratio: 1.65 }
+  .sg-contents a { min-height: 45px; font-size: .92rem }
+  .sg-story-inner { gap: 1.6rem }
+  .sg .qs-faq h2 { max-width: 20ch }
+}
+@media (max-width: 490px) {
+  .sg-more ul { grid-template-columns: 1fr }
+  .sg-contents > div { justify-content: space-between; column-gap: .6rem }
+  .sg-contents a { font-size: .84rem }
+}

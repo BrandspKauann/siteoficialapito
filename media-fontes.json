@@ -1,0 +1,178 @@
+{
+  "logo.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2025/04/logo-OficialApito.webp",
+    "alt": "Logo Apito de Mestre"
+  },
+  "cliente-ambev.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2025/02/ambev.png",
+    "alt": "ambev"
+  },
+  "cliente-bosch.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2025/04/bosch.png",
+    "alt": "bosch"
+  },
+  "cliente-bradesco.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2025/04/bradesco.png",
+    "alt": "bradesco"
+  },
+  "cliente-samsung.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2025/04/samsung.png",
+    "alt": "samsung"
+  },
+  "cliente-sebrae.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2025/04/sebrae.png",
+    "alt": "sebrae"
+  },
+  "hero.webp": {
+    "fonte": "https://drive.google.com/file/d/1OR4JeR-o5UOCqxPrSO-W8XKN0JTtngHU/view?usp=drivesdk",
+    "alt": "Músico da Apito toca cavaquinho ao microfone em uma vivência com a equipe da BASF",
+    "width": 2048,
+    "height": 1365
+  },
+  "experiencia.webp": {
+    "fonte": "https://drive.google.com/file/d/116HVV8Vbs2xHzsbiFeTTUj4-BeanbbmY/view?usp=drivesdk",
+    "alt": "Palestrante conversa com a plateia durante encontro corporativo",
+    "width": 1500,
+    "height": 1000
+  },
+  "shows.webp": {
+    "fonte": "https://drive.google.com/file/d/1QQL5Fu9m5lW0dqqicDqL_MX6QxkAf0Ks/view?usp=drivesdk",
+    "alt": "Músicos da Apito de Mestre em apresentação de samba",
+    "width": 1200,
+    "height": 800
+  },
+  "eventos.webp": {
+    "fonte": "https://drive.google.com/file/d/1c_PJjoyiiHhAqISO9V-pNS_biz2eWqQN/view?usp=drivesdk",
+    "alt": "Apresentação da bateria em palco corporativo da Cisco",
+    "width": 1280,
+    "height": 853
+  },
+  "equipe.webp": {
+    "fonte": "https://drive.google.com/file/d/1O2X_wVr5w3JGqy6uijRau0ckp8autzAf/view?usp=drivesdk",
+    "alt": "Equipe de percussão da Apito com seus instrumentos",
+    "width": 960,
+    "height": 640
+  },
+  "palestras.webp": {
+    "fonte": "https://drive.google.com/file/d/1-kfXgacZPDWrAZ74Ga1ODsQmdfoG-40E/view?usp=drivesdk",
+    "alt": "Palestrante ouve um participante durante uma dinâmica",
+    "width": 1100,
+    "height": 733
+  },
+  "treinamentos.webp": {
+    "fonte": "https://drive.google.com/file/d/1DWlFvxYwKuQGLwQv08C9-6k4sJCTaD1L/view?usp=drivesdk",
+    "alt": "Equipe toca instrumentos de percussão em treinamento ao ar livre",
+    "width": 1280,
+    "height": 853
+  },
+  "anselmo.webp": {
+    "fonte": "https://drive.google.com/file/d/1TEQCjIhjRASVeTxlQiZ8C16QcKRXO1cv/view?usp=drivesdk",
+    "alt": "Mestre Anselmo de chapéu branco e faixa vermelha",
+    "width": 960,
+    "height": 640
+  },
+  "batucada.webp": {
+    "fonte": "https://drive.google.com/file/d/1Uev5-NRrTxmXmYANUIiDq9J_oQkntcbb/view?usp=drivesdk",
+    "alt": "Porta-bandeira e bateria em apresentação de samba",
+    "width": 1280,
+    "height": 853
+  },
+  "convencao.webp": {
+    "fonte": "https://drive.google.com/file/d/1p9wLUKsMW9v4k-Jv--AK4mLjuImhZdm3/view?usp=drivesdk",
+    "alt": "Participantes de convenção corporativa fazem atividade musical em grupo",
+    "width": 1280,
+    "height": 853
+  },
+  "hero-mobile.webp": {
+    "fonte": "https://drive.google.com/file/d/1OR4JeR-o5UOCqxPrSO-W8XKN0JTtngHU/view?usp=drivesdk",
+    "alt": "Músico da Apito toca cavaquinho ao microfone em uma vivência com a equipe da BASF",
+    "width": 960,
+    "height": 640
+  },
+  "video": {
+    "titulo": "Team Building Bateria Escola de Samba Apito de Mestre para empresa ALGAR",
+    "fonte": "https://www.youtube.com/watch?v=JxcAdESNdJM"
+  },
+  "convencao-capa-mobile.webp": {
+    "fonte": "https://drive.google.com/file/d/1p9wLUKsMW9v4k-Jv--AK4mLjuImhZdm3/view?usp=drivesdk",
+    "alt": "Participantes de convenção corporativa fazem atividade musical em grupo",
+    "width": 700,
+    "height": 880
+  },
+  "capa-vivencia.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2026/07/Dinamica-2-scaled.jpg",
+    "alt": "Participantes tocam instrumentos durante uma dinâmica.",
+    "width": 2400,
+    "height": 1600
+  },
+  "capa-vivencia-mobile.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2026/07/Dinamica-2-scaled.jpg",
+    "alt": "Participantes tocam instrumentos durante uma dinâmica.",
+    "width": 900,
+    "height": 1125
+  },
+  "capa-ritmo.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2026/07/2N8A9123.jpg",
+    "alt": "Equipe participa de uma atividade de percussão.",
+    "width": 2250,
+    "height": 1500
+  },
+  "capa-ritmo-mobile.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2026/07/2N8A9123.jpg",
+    "alt": "Equipe participa de uma atividade de percussão.",
+    "width": 900,
+    "height": 1125
+  },
+  "capa-palco.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2026/04/676A5654-copiar-scaled.jpg",
+    "alt": "Músicos da Apito se apresentam com seus instrumentos.",
+    "width": 2400,
+    "height": 1600
+  },
+  "capa-palco-mobile.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2026/04/676A5654-copiar-scaled.jpg",
+    "alt": "Músicos da Apito se apresentam com seus instrumentos.",
+    "width": 900,
+    "height": 1125
+  },
+  "capa-encontro.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2026/06/676A4705-copiar-scaled.jpg",
+    "alt": "Apresentador conduz um encontro com a equipe.",
+    "width": 2400,
+    "height": 1600
+  },
+  "capa-encontro-mobile.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2026/06/676A4705-copiar-scaled.jpg",
+    "alt": "Apresentador conduz um encontro com a equipe.",
+    "width": 900,
+    "height": 1125
+  },
+  "quem-ana-rosa.webp": {
+    "fonte": "https://apitodemestre.com.br/wp-content/uploads/2026/10/ana-rosa-diretora-comercial.jpg",
+    "alt": "Ana Rosa, diretora comercial da Apito de Mestre"
+  },
+  "quem-vivencia.webp": {
+    "fonte": "https://drive.google.com/file/d/1CH6m9d9YDwC3IlOhkD7b8sb687dmorHE/view?usp=drivesdk",
+    "alt": "Músico de chapéu branco entre participantes de uma vivência de percussão ao ar livre",
+    "width": 1800,
+    "height": 1200
+  },
+  "quem-show-chocalho.webp": {
+    "fonte": "https://drive.google.com/file/d/1z2673HUe0iO9Lt3OxtaEE_Lhx34M47cl/view?usp=drivesdk",
+    "alt": "Ritmista canta com um chocalho nas mãos entre os músicos de vermelho",
+    "width": 1500,
+    "height": 1000
+  },
+  "quem-vivencia-tamborim.webp": {
+    "fonte": "https://drive.google.com/file/d/16xjVfK_rFO5c8L5CsGVZbPjbwlz1lJmu/view?usp=drivesdk",
+    "alt": "Participantes tocam tamborins ao lado do palco durante uma vivência musical",
+    "width": 1500,
+    "height": 1000
+  },
+  "quem-palestra-palco.webp": {
+    "fonte": "https://drive.google.com/file/d/1OYkDlQ3cTYPiB6dfTJw9mVJaW0f0q83V/view?usp=drivesdk",
+    "alt": "Palestrante de paletó preto gesticula enquanto fala ao microfone de cabeça",
+    "width": 1500,
+    "height": 1000
+  }
+}

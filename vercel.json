@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "functions": {
+    "api/site.mjs": {
+      "includeFiles": "data/**"
+    }
+  },
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/site?__sitepath=$1"
+    }
+  ]
+}

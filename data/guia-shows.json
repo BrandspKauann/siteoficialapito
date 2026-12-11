@@ -1,0 +1,70 @@
+{
+  "headline": ["Shows para a sua", "festa."],
+  "intro": [
+    "Há festas que começam com os convidados cantando em volta de uma roda. Em outras, a melhor hora para o samba é quando o mestre dá o sinal e a bateria entra no salão. Na Apito de Mestre, o ponto de partida é escolher esse momento com você.",
+    "Levamos música ao vivo a casamentos, aniversários, confraternizações e convenções. Conte se você imagina uma recepção em que as pessoas possam conversar, um show para cantar junto ou uma entrada de Carnaval para abrir a pista."
+  ],
+  "heroImage": "quem-show-chocalho.webp",
+  "heroCaption": "Chocalho em mãos, uma ritmista canta junto à bateria da Apito de Mestre.",
+  "formatsTitle": "Qual é o momento da música?",
+  "formats": [
+    {
+      "title": "Roda de samba raiz",
+      "text": "Para uma feijoada, um aniversário ou uma recepção em que a turma gosta de cantar junto. Cavaquinho, violão e percussão acompanham clássicos que atravessam gerações. Quem reconhece o refrão entra na roda mesmo sentado à mesa.",
+      "path": "/roda-de-samba-raiz/",
+      "image": "shows.webp"
+    },
+    {
+      "title": "Bateria de escola de samba",
+      "text": "Uma boa escolha para a abertura da pista ou o ponto alto da festa. O mestre conduz os ritmistas e combina as entradas de cada naipe. Se você imagina um Carnaval completo, a apresentação também pode reunir passistas, mestre-sala e porta-bandeira.",
+      "path": "/bateria-escola-de-samba/",
+      "image": "equipe.webp"
+    },
+    {
+      "title": "Show para convenções e festas",
+      "text": "Em uma premiação, a música pode marcar a entrada dos homenageados. Em uma confraternização, pode acompanhar o jantar e ganhar força depois do brinde. A Apito ajuda a escolher entre samba, jazz, bossa nova e banda de acordo com o público e o roteiro.",
+      "path": "/show-para-eventos-e-festas/",
+      "image": "eventos.webp"
+    }
+  ],
+  "story": {
+    "title": "Quando a bandeira entra no salão.",
+    "paragraphs": [
+      "O casal de mestre-sala e porta-bandeira transforma a entrada do pavilhão em parte do espetáculo. Enquanto a bateria sustenta o samba, o casal apresenta a bandeira ao público. A Apito também oferece pavilhão personalizado, uma possibilidade para quem quer celebrar a história da empresa ou uma data especial.",
+      "O espaço muda a experiência. No salão, vale pensar por onde o casal entra e onde vai dançar. No palco, importa o que a última mesa consegue enxergar. Conte como os convidados estarão acomodados para planejar a chegada da bateria e a participação das passistas."
+    ],
+    "image": "batucada.webp",
+    "caption": "Bandeira aberta, dança e percussão durante uma apresentação da Apito.",
+    "link": {
+      "label": "Conheça o show de passistas",
+      "path": "/show-de-passistas/"
+    }
+  },
+  "planning": {
+    "title": "Vamos montar o roteiro do seu show?",
+    "steps": [
+      {
+        "title": "Escolha a hora da entrada",
+        "text": "Recepção, brinde, intervalo de uma convenção ou abertura de pista pedem intensidades diferentes. Se houver discursos ou homenagens, informe os horários para combinar quando os músicos entram."
+      },
+      {
+        "title": "Conte o que a sua turma ouve",
+        "text": "Vale trazer referências de artistas, uma música com significado para a família ou o estilo preferido da equipe. Com isso, dá para conversar sobre repertório, número de músicos e espaço para o público participar."
+      },
+      {
+        "title": "Confira o espaço e a estrutura",
+        "text": "Envie a data, a cidade, o local e o número estimado de pessoas. Com uma foto ou planta do salão, fica mais fácil avaliar a posição dos músicos, a circulação dos convidados e o que será necessário de palco, som e luz."
+      }
+    ]
+  },
+  "faq": [
+    ["Dá para ter música na chegada e outro show na pista?", "Sim. Uma opção é receber com bossa nova ou chorinho e reservar a entrada da bateria para depois do jantar. Ao pedir a proposta, indique os dois momentos e o intervalo entre eles para que a produção avalie as formações."],
+    ["O repertório pode incluir nossas músicas favoritas?", "Envie suas referências quando conversar com a equipe. A roda de samba raiz privilegia clássicos do gênero. Para quem quer misturar samba, MPB, pop e outros ritmos, a banda para festas oferece mais possibilidades. O repertório é combinado conforme a formação."],
+    ["Som, luz e palco fazem parte do orçamento?", "No catálogo da Apito, sonorização, iluminação, painel de LED e palco são orçados à parte, conforme o projeto. Se o espaço já tiver equipamentos, encaminhe as informações para que a produção confira o que pode ser aproveitado."]
+  ],
+  "cta": {
+    "title": "Que música você imagina para a sua festa?",
+    "text": "Conte a data, a cidade, o tamanho do público e o momento em que quer ouvir a primeira batida. A equipe da Apito ajuda a escolher a atração e a preparar uma proposta.",
+    "label": "Pedir proposta de show"
+  }
+}
