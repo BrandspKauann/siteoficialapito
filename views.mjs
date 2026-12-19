@@ -133,6 +133,18 @@ export function home() {
       <div><h2>Quem conduz<br>essa <em>batida.</em></h2><p>À frente da Apito de Mestre, Anselmo Xavier leva a experiência das escolas de samba para empresas, palcos e encontros de equipe.</p><a class="ap-text-link" href="/quem-somos/">Conheça a Apito ${arrow}</a></div>
     </div></section>
     ${formatAndJournal()}
+    <section class="ap-wrap ap-samba" id="samba" aria-labelledby="titulo-samba">
+      <div><strong>O SAMBA NA APITO</strong>
+        <h2 id="titulo-samba">Do primeiro toque<br>ao <em>coro da roda.</em></h2>
+        <p>O surdo marca o tempo, o cavaquinho puxa a harmonia e, quando chega o refrão, a roda inteira canta. Numa festa, o samba pode começar perto das mesas e ganhar a pista com a entrada da bateria e das passistas.</p>
+        <p>Nas vivências para empresas, os instrumentos vão para as mãos da equipe. Um grupo aprende a marcação, outro responde com os chocalhos. Ao sinal do mestre, todos juntam as partes e ouvem o samba que acabaram de construir.</p>
+        <a class="ap-text-link" href="/shows-de-samba-bandas-e-musicas-para-eventos/">Conheça os shows de samba ${arrow}</a>
+      </div>
+      <figure><img loading="lazy" src="/media/samba-ritmo.jpg" alt="Anselmo conduz o ritmo junto aos participantes da roda de samba da KOSTAL">
+        <img loading="lazy" src="/media/samba-chocalho.jpg" alt="Participante da vivência de samba tocando chocalho">
+        <img loading="lazy" src="/media/samba-tambor.jpg" alt="Participante com tambor da Apito de Mestre na dinâmica da KOSTAL">
+      </figure>
+    </section>
     <section class="ap-wrap ap-moments"><h2>Nos <em>eventos.</em></h2><div>${photos.map(([src,caption],i)=>`<a href="/media/${src}" data-ap-gallery="${i}" aria-label="Ampliar foto: ${caption}"><img loading="lazy" src="/media/${src}" alt="${caption}" width="520" height="390"><span aria-hidden="true">↗</span></a>`).join('')}</div></section>
     <section class="ap-wrap ap-faq"><h2>Perguntas<br><em>frequentes.</em></h2><div>${answers.map(([q,a])=>`<details><summary>${q}<span aria-hidden="true">+</span></summary><p>${a}</p></details>`).join('')}</div></section>
     <section class="ap-cta"><div class="ap-wrap"><h2>Vamos planejar<br>seu <em>evento?</em></h2><a href="/contato/" class="ap-primary">Fale com a gente ${arrow}</a></div></section>

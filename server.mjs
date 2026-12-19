@@ -8,6 +8,7 @@ import {aboutImages} from './quem-somos.mjs';
 import {guideImages,serviceGuides} from './guias-servicos.mjs';
 import {frame,archive,groupPage,content,contactPage,isPost} from './pages.mjs';
 import {cleanPath,esc,groups,homepage,contact,blog,directory} from './catalog.mjs';
+import {siteHeaders,guardRequest} from './form-security.mjs';
 import {openLeads,register,lookupHosted} from './leads.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
@@ -105,7 +106,13 @@ function doc(p,body,canonicalPath=p.path){
 function send(res,status,type,body,head=false){res.writeHead(status,{'Content-Type':type,'Content-Length':Buffer.byteLength(body)});res.end(head?undefined:body);}
 function errorPage(res,num,title,head=false){const p={path:'/erro/',title,description:title};send(res,num,'text/html; charset=utf-8',doc(p,frame('<div class="inner-wrap article-title"><h1>'+esc(title)+'</h1><p><a href="/mapa-do-site/">Explorar o mapa do site →</a></p></div>')),head);}
 async function receive(req,res){
-  if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host){send(res,403,'application/json','{"error":"Origem inválida."}');return;}
+  res.setHeader('Cache-Control','no-store');
+  const blocked=guardRequest(req,hosted);
+  if(blocked){
+    if(blocked===429)res.setHeader('Retry-After','4');
+    const error=blocked===429?'Aguarde alguns segundos antes de tentar novamente.':'Solicitação inválida.';
+    return send(res,blocked,'application/json; charset=utf-8',JSON.stringify({error}));
+  }
   const type=(req.headers['content-type']||'').split(';')[0];
   if(!['application/json','application/x-www-form-urlencoded'].includes(type)){send(res,415,'application/json','{"error":"Formato inválido."}');return;}
   let bytes=0;const chunks=[];
@@ -116,9 +123,13 @@ async function receive(req,res){
   }
   if(Buffer.isBuffer(input))input=input.toString();
   if(Buffer.byteLength(typeof input==='string'?input:JSON.stringify(input))>24000){send(res,413,'application/json','{"error":"Pedido muito grande."}');return;}
-  if(typeof input==='string'){try{input=type==='application/json'?JSON.parse(input):Object.fromEntries(new URLSearchParams(input));}catch{send(res,400,'application/json','{"error":"Pedido inválido."}');return;}}
-  const result=await register(db,input);res.setHeader('Cache-Control','no-store');
-  if(type==='application/json'){send(res,result.status,'application/json; charset=utf-8',JSON.stringify(result));return;}
+  if(typeof input==='string'){
+    try{input=type==='application/json'?JSON.parse(input):Object.fromEntries(new URLSearchParams(input));}
+    catch{return send(res,400,'application/json','{"error":"Pedido inválido."}');}
+  }
+  const result=await register(db,input);
+  if(result.status===429)res.setHeader('Retry-After','600');
+  if(type==='application/json'||result.status===400){send(res,result.status,'application/json; charset=utf-8',JSON.stringify(result));return;}
   if(result.protocolo){res.writeHead(303,{Location:'/pedido-salvo/'+result.protocolo+'/'});res.end();return;}
   send(res,result.status,'text/html; charset=utf-8',doc(contact,contactPage(contact,input||{},result.fields||{},result.error)));
 }
@@ -136,7 +147,7 @@ function serveAsset(req,res,file){
  const stream=createReadStream(file,{start,end});stream.on('error',()=>res.destroy());res.on('close',()=>stream.destroy());stream.pipe(res);
 }
 export async function handler(req,res){
- res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Robots-Tag',robots);
+ siteHeaders(res);res.setHeader('X-Robots-Tag',robots);
  try{
  const u=new URL(req.url,origin);
  if(hosted && u.searchParams.has('__sitepath')){u.pathname='/'+u.searchParams.get('__sitepath').replace(/^\/+/, '');u.searchParams.delete('__sitepath');}
@@ -156,7 +167,7 @@ export async function handler(req,res){
  let key=cleanPath(u.pathname);
  if(!map.has(key)&&redirects[key]&&cleanPath(redirects[key])!==key){res.writeHead(301,{Location:redirects[key]+u.search});res.end();return;}
  if(u.searchParams.has('s')&&key==='/'){res.writeHead(302,{Location:'/mapa-do-site/?q='+encodeURIComponent(u.searchParams.get('s'))});res.end();return;}
- if(/^\/pedido-salvo\/[0-9a-f-]{36}\/$/.test(key)){
+ if(/^\/pedido-salvo\/(?:[0-9a-f-]{36}|[0-9a-f]{32}\.[0-9a-f]{32})\/$/.test(key)){
  const id=key.split('/')[2],saved=hosted ? await lookupHosted(id) : db.prepare('SELECT 1 FROM solicitacoes WHERE protocolo=?').get(id);
  if(!saved){errorPage(res,404,'Pedido não encontrado',head);return;}res.setHeader('Cache-Control','no-store');
  send(res,200,'text/html; charset=utf-8',doc(contact,frame('<div class="inner-wrap article-title"><h1>Pedido salvo.</h1><p>Sua solicitação foi registrada. Protocolo '+esc(id.slice(0,8).toUpperCase())+'.</p><a class="primary-ap" href="/">Voltar ao início</a></div>')),head);return;}

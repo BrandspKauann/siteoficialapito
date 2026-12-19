@@ -1,5 +1,5 @@
 (()=>{const query=new URLSearchParams(location.search);
-const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid'];
+const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','campaign_id','gclid','gbraid','wbraid','msclkid','fbclid'];
 let origin={};try{origin=JSON.parse(sessionStorage.getItem('apito-origem')||'{}')}catch{}
 if(!origin.landing||keys.some(k=>query.has(k))){
  origin={landing:location.pathname};
@@ -63,7 +63,14 @@ if(panel&&launcher){
 }
 for(const form of document.querySelectorAll('#quote,#invite-quote,.wa-form')){
 const whatsapp=form.classList.contains('wa-form');
-for(const [k,v] of Object.entries(origin)){const el=document.createElement('input');el.type='hidden';el.name=k;el.value=v;form.append(el);}
+if(!form.elements.namedItem('website')){
+ const trap=document.createElement('input');
+ trap.name='website';trap.hidden=true;trap.tabIndex=-1;trap.autocomplete='off';trap.setAttribute('aria-hidden','true');
+ form.append(trap);
+}
+const capture={form:whatsapp?'whatsapp':form.id==='quote'?'contato':'popup'};
+for(const k of [...keys,'referrer','landing'])if(typeof origin[k]==='string')capture[k]=origin[k];
+for(const [k,v] of Object.entries(capture)){const el=document.createElement('input');el.type='hidden';el.name=k;el.value=v;form.append(el);}
 const status=form.querySelector(whatsapp?'.wa-status':'#quote-status,.invite-status');const send=form.querySelector('button[type=submit]');const original=send.innerHTML;
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(send.disabled)return;send.disabled=true;send.textContent='Salvando…';status.textContent='';
@@ -74,6 +81,7 @@ form.addEventListener('submit',async e=>{
  track('generate_lead');
  if(whatsapp){
   const v=Object.fromEntries(new FormData(form));
+  form.querySelector('[name=pedido]').value=crypto.randomUUID();
   const message='Olá, equipe Apito de Mestre! Meu nome é '+v.nome.trim()+'. Tenho interesse em '+v.servico+(v.pessoas?' para '+v.pessoas+' pessoas':'')+'. Meu WhatsApp é '+v.telefone.trim()+'.';
   send.disabled=false;send.innerHTML=original;
   location.assign('https://wa.me/5511978426658?text='+encodeURIComponent(message));return;

@@ -1,15 +1,41 @@
-import pg from 'pg';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import {safeFields} from './form-security.mjs';
 import { services } from './catalog.mjs';
-let pool;
-function postgres(){
-  if(!process.env.DATABASE_URL)throw new Error('DATABASE_URL ausente');
-  return pool ??= new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:5000});
+const clicks=['gclid','gbraid','wbraid','msclkid','fbclid'];
+const crmEndpoint='https://crm-apito.vercel.app/api/website-leads';
+function receipt(reference,token){
+  return reference+'.'+createHmac('sha256',token).update('receipt:'+reference).digest('hex').slice(0,32);
 }
-export async function lookupHosted(id){
-  return (await postgres().query('SELECT 1 FROM apito_site_solicitacoes WHERE protocolo=$1',[id])).rowCount>0;
+export function lookupHosted(id){
+  const token=process.env.APITO_SITE_LEADS_TOKEN;
+  return Boolean(token?.length>=32 && /^[a-f0-9]{32}\.[a-f0-9]{32}$/.test(id) &&
+    timingSafeEqual(Buffer.from(id),Buffer.from(receipt(id.slice(0,32),token))));
+}
+async function registerCrm(key,lead){
+  const token=process.env.APITO_SITE_LEADS_TOKEN;
+  if(!token || token.length<32)throw Error('CRM indisponível');
+  const {nome,empresa,telefone,email,servico,pessoas,cidade,data,mensagem,attribution:origin}=lead;
+  // Retries keep a stable reference even when a response was lost.
+  const reference=createHash('sha256').update(JSON.stringify([key,nome,telefone,email,empresa,servico,pessoas,cidade,data,mensagem])).digest('hex').slice(0,32);
+  const {landing,referrer,form,...attribution}=origin;
+  attribution.click_signals=clicks.filter(k=>origin[k]);
+  for(const k of clicks)delete attribution[k];
+  try{attribution.referrer_host=new URL(referrer).hostname;}catch{}
+  const timestamp=String(Date.now());
+  const body=JSON.stringify({reference,name:nome,company:empresa,phone:telefone,email,service:servico,
+      attendees:pessoas,attendance:cidade,eventDate:data,message:mensagem,form,landing,attribution});
+  const signature=createHmac('sha256',token).update('v1:website-leads:'+timestamp+':'+body).digest('hex');
+  const response=await fetch(crmEndpoint,{
+    method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),
+    headers:{'Content-Type':'application/json','x-apito-time':timestamp,'x-apito-signature':signature}, body
+  });
+  if(response.status===429)return {status:429,error:'Já recebemos vários pedidos para este telefone. Aguarde 10 minutos antes de tentar novamente.'};
+  if(!response.ok)throw Error('CRM indisponível');
+  const saved=await response.json();
+  if(!saved.id||(!saved.dealId && saved.review!==true))throw Error('Sem confirmação do CRM');
+  return {status:201,protocolo:receipt(reference,token)};
 }
 export function openLeads(folder){
   mkdirSync(folder,{recursive:true});
@@ -30,11 +56,11 @@ export function validateLead(input){
   if(lead.data&&(!/^\d{4}-\d{2}-\d{2}$/.test(lead.data)||isNaN(Date.parse(lead.data))||new Date(lead.data).toISOString().slice(0,10)!==lead.data))invalid.data='Confira a data do evento.';
   if(input.ciente!=='sim')invalid.ciente='Confirme que leu as informações sobre o uso dos dados.';
   const attribution={};
-  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','landing','referrer']){const v=val(k,400);if(v)attribution[k]=v;}
+  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','campaign_id',...clicks,'landing','referrer','form']){const v=val(k,400);if(v)attribution[k]=v;}
   return {lead:{...lead,attribution},invalid};
 }
 export async function register(db,input){
-  if(!input||typeof input!=='object'||input.website)return {status:400,error:'Confira os dados do formulário.'};
+  if(!safeFields(input))return {status:400,error:'Confira os dados do formulário.'};
   const {lead,invalid}=validateLead(input);
   if(Object.keys(invalid).length)return {status:422,error:'Confira os campos indicados.',fields:invalid};
   const key=String(input.pedido||'');
@@ -42,8 +68,7 @@ export async function register(db,input){
   const id=randomUUID();
   if(!db){
     try {
-      const result=await postgres().query('INSERT INTO apito_site_solicitacoes (protocolo,pedido,dados) VALUES ($1,$2,$3) ON CONFLICT (pedido) DO UPDATE SET pedido=EXCLUDED.pedido RETURNING protocolo',[id,key,lead]);
-      return {status:201,protocolo:result.rows[0].protocolo};
+      return await registerCrm(key,lead);
     }catch{return {status:503,error:'Não foi possível registrar seu pedido. Tente novamente ou fale conosco pelo WhatsApp.'};}
   }
   db.prepare('INSERT INTO solicitacoes VALUES (?,?,?,?) ON CONFLICT(pedido) DO NOTHING').run(id,key,new Date().toISOString(),JSON.stringify(lead));
