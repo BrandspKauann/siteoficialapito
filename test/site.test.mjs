@@ -21,6 +21,15 @@ test('Prévia, endereços publicados e pedidos locais',async t=>{
  await Promise.race([once(proc.stdout,'data'),once(proc,'exit').then(()=>{throw Error('Servidor encerrou')})]);
  const base='http://localhost:'+port;
  const request=(p,options)=>fetch(base+p,options);
+ await t.test('team building tem etapas, perguntas e links sem resíduos dos contadores',async()=>{
+  const html=await (await request('/dinamica-team-building-com-bateria-de-escola-de-samba/')).text();
+  const main=html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.doesNotMatch(main,/\+\s*0 mil|Pessoas por atividade até|De atividade, 120 no total min/);
+  assert.equal((main.match(/<h1>/g)||[]).length,1);
+  assert.equal((main.match(/<summary>/g)||[]).length,5);
+  for(const [,title] of main.matchAll(/<h2>(.*?)<\/h2>/g))assert.ok(title.length<90,title);
+  for(const [,path] of main.matchAll(/href="(\/[^"]*)"/g))assert.equal((await request(path,{method:'HEAD'})).status,200,path);
+ });
  const payload={pedido:randomUUID(),nome:'Pessoa de teste',telefone:'11999990000',servico:'Evento corporativo',ciente:'sim',utm_source:'teste'};
  const post=input=>request('/api/orcamentos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
  await t.test('formulário inválido não gera confirmação',async()=>{

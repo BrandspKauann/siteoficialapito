@@ -47,6 +47,8 @@ export function content(p,map){
  }
  const owner=Object.entries(groups).find(([,g])=>g.routes.some(([,path])=>path===p.path));
  const parent=owner?{path:owner[0],title:owner[1].label}:null;
+ const guide=serviceGuides[p.path];
+ if(guide?.render)return frame(guide.render(crumbs(p.title,parent)));
  const related=(p.related||[]).map(r=>map.get(cleanPath(typeof r==='string'?r:r.path))).filter(r=>r&&r.path!==p.path);
  const img=owner?'/media/'+owner[1].img+'.webp':'';
  const sections=p.sections||[];

@@ -31,6 +31,7 @@
 .sg-more ul { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 1.5rem }
 .sg-more a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 47px; border-bottom: 1px solid var(--qs-line); color: var(--qs-ink); text-decoration: none; font-weight: 600 }
 .sg-more a span { color: var(--ap-red) }
+.sg-cta + .sg-more { border: 0; padding: 0 0 var(--qs-space) }
 .sg-more a:hover { text-decoration: underline; text-underline-offset: 3px }
 .sg-story { background: var(--qs-paper); padding-block: clamp(2.8rem,5vw,5.4rem) }
 .sg-story-inner { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(2rem,5.75vw,6rem); align-items: center }
