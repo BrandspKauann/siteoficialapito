@@ -80,7 +80,7 @@ const mime={'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf
 function doc(p,body,canonicalPath=p.path){
   const url=abs(canonicalPath);
   const pageTitle=p.path===blog.path?'Blog sobre liderança, eventos e samba':p.title;
-  const title=p.path==='/'?homepage.title:pageTitle+' | Apito de Mestre';
+  const title=p.path==='/'?homepage.title:(p.seoTitle||pageTitle+' | Apito de Mestre');
   const desc=p.description||p.title;const id=abs('/')+'#organizacao';
   const web={'@type':'WebSite','@id':abs('/')+'#site',url:abs('/'),name:'Apito de Mestre',inLanguage:'pt-BR',publisher:{'@id':id}};
   const org={'@type':'Organization','@id':id,name:'Apito de Mestre',url:abs('/'),logo:abs('/media/logo.webp'),telephone:'+5511978426658',email:'contato@apitodemestre.com.br',sameAs:['https://www.instagram.com/apitodemestre/','https://www.youtube.com/ApitodeMestre','https://www.linkedin.com/company/apito-de-mestre-entretenimento/']};
