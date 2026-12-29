@@ -8,7 +8,19 @@ const seed=podcastCatalog(pages.find(p=>p.path==='/podcast/'));
 let recent;
 for(let i=0;i<3;i++){
   try { recent=await readFeed();break; }
-  catch(err){if(i===2)throw err;await wait(2000*(i+1));}
+  catch(err){
+    console.warn(err.message);
+    if(i===2){
+      const response=await fetch('https://www.apitodemestre.com.br/podcast/catalogo.json',{redirect:'error',signal:AbortSignal.timeout(10000)});
+      if(!response.ok)throw err;
+      const data=await response.json();
+      if(data.source!=='youtube'||!Array.isArray(data.episodes)||!data.episodes.length)throw err;
+      recent=mergeEpisodes([],data.episodes);
+      console.log('Leitura do YouTube confirmada pelo site oficial.');
+      break;
+    }
+    await wait(2000*(i+1));
+  }
 }
 const episodes=mergeEpisodes(seed,recent);
 const known=new Set(catalog.podcast.filter(x=>!x.remote).map(x=>x.id));

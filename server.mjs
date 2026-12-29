@@ -168,6 +168,13 @@ export async function handler(req,res){
  const head=req.method==='HEAD';
  if(u.pathname==='/api/orcamentos'&&req.method==='POST'){await receive(req,res);return;}
  if(!['GET','HEAD'].includes(req.method)){res.setHeader('Allow','GET, HEAD');send(res,405,'text/plain','Método inválido');return;}
+ if(u.pathname==='/podcast/catalogo.json'){
+   const episodes=await podcast();
+   res.setHeader('Cache-Control','no-store');
+   res.setHeader('X-Robots-Tag','noindex');
+   send(res,200,'application/json; charset=utf-8',JSON.stringify({source:podcast.source?.()||'local',episodes}),head);
+   return;
+ }
  if(u.pathname==='/robots.txt'){send(res,200,'text/plain; charset=utf-8','User-agent: *\n'+(indexable?'Allow: /\nDisallow: /pedido-salvo/':'Disallow: /')+'\nSitemap: '+abs('/sitemap_index.xml')+'\n',head);return;}
  if(['/sitemap.xml','/wp-sitemap.xml','/sitemap_index.xml'].includes(u.pathname)){
  const list=[...sitemaps.keys(),...Object.keys(pictures).length?['bswpc-image-sitemap.xml']:[]];

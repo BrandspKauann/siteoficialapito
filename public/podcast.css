@@ -1,4 +1,6 @@
-.pod-wrap header{max-width:810px;margin-bottom:3rem}
+.pod-wrap header{margin-bottom:2rem}
+.pod-wrap .split-title img{height:auto;aspect-ratio:1100/733;max-height:none}
+.pod-description{max-width:810px;margin-bottom:2.5rem}
 .pod-wrap p{line-height:1.55;color:#514e4a;font-size:1.06rem;margin:.6rem 0}
 .pod-wrap header nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4rem}
 .pod-wrap header nav a,.pod-story{display:inline-block;color:#ad0626;font-weight:700;text-underline-offset:4px}

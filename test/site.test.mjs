@@ -29,6 +29,10 @@ test('Prévia, endereços publicados e pedidos locais',async t=>{
   assert.ok(ids.length>=23);assert.equal(ids.length,new Set(ids).size);
   assert.equal(html.match(/id="ap-gallery"/g)?.length,1);
   assert.match(html,/href="\/podcast.css"/);
+  assert.match(html,/<header class="split-title">.*?src="\/media\/palestras.webp".*?<\/header>/s);
+  assert.equal((await request('/media/palestras.webp')).status,200);
+  const {episodes}=await (await request('/podcast/catalogo.json')).json();
+  assert.deepEqual(episodes.map(e=>e.id),ids);
   assert.equal((await request('/podcast.css')).status,200);
   assert.ok((await (await request('/')).text()).includes('data-ap-video="'+ids[0]+'"'));
  });
