@@ -21,6 +21,32 @@ test('Prévia, endereços publicados e pedidos locais',async t=>{
  await Promise.race([once(proc.stdout,'data'),once(proc,'exit').then(()=>{throw Error('Servidor encerrou')})]);
  const base='http://localhost:'+port;
  const request=(p,options)=>fetch(base+p,options);
+ await t.test('Página do podcast com acervo, player, estilos e destaque na inicial',async()=>{
+  const page=await request('/podcast/');
+  assert.equal(page.status,200);
+  const html=await page.text();
+  const ids=Array.from(html.matchAll(/data-ap-video="([\w-]{11})"/g),m=>m[1]);
+  assert.ok(ids.length>=23);assert.equal(ids.length,new Set(ids).size);
+  assert.equal(html.match(/id="ap-gallery"/g)?.length,1);
+  assert.match(html,/href="\/podcast.css"/);
+  assert.equal((await request('/podcast.css')).status,200);
+  assert.ok((await (await request('/')).text()).includes('data-ap-video="'+ids[0]+'"'));
+ });
+ await t.test('links antigos preservam os parâmetros de mídia até a página final',async()=>{
+  const links=JSON.parse(readFileSync(join(root,'data/redirects.json'),'utf8'));
+  const suffix='?utm_campaign=equipe&ad_group_id=234&ad_id=123&gclid=sample';
+  for(const [route,to] of Object.entries(links)){
+   const response=await request(route+suffix,{method:'HEAD'});
+   assert.equal(response.status,200,route);
+   assert.equal(response.url,base+to+suffix,route);
+  }
+  for(const path of ['/atividade-dinamica-copy/','/atividade-dinamica-copy']){
+   const response=await request(path+suffix,{redirect:'manual'});
+   assert.equal(response.status,301);
+   assert.equal(response.headers.get('location'),'/treinamento-com-samba-para-equipes/'+suffix);
+  }
+  assert.doesNotMatch(await (await request('/')).text(),/medicao\.js|googletagmanager\.com/);
+ });
  await t.test('team building tem etapas, perguntas e links sem resíduos dos contadores',async()=>{
   const html=await (await request('/dinamica-team-building-com-bateria-de-escola-de-samba/')).text();
   const main=html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];

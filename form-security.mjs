@@ -9,8 +9,16 @@ const policy=[
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com",
 ].join('; ');
 
-export function siteHeaders(res){
-  res.setHeader('Content-Security-Policy',policy);
+const providers='https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://www.google.com https://www.google.com.br https://www.googleadservices.com https://*.g.doubleclick.net https://pagead2.googlesyndication.com https://www.facebook.com';
+const measuredPolicy=policy
+ .replace("script-src 'self'", "script-src 'self' https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://www.google.com https://connect.facebook.net")
+ .replace("connect-src 'self'", "connect-src 'self' "+providers)
+ .replace("img-src 'self'", "img-src 'self' "+providers+" https://ssl.gstatic.com https://www.gstatic.com")
+ .replace("frame-src ", "frame-src https://www.googletagmanager.com https://td.doubleclick.net ")
+ .replace("style-src 'self'", "style-src 'self' https://tagmanager.google.com https://fonts.googleapis.com")
+ + "; font-src 'self' https://fonts.gstatic.com";
+export function siteHeaders(res,measured=false){
+  res.setHeader('Content-Security-Policy',measured?measuredPolicy:policy);
   res.setHeader('X-Frame-Options','DENY');
   res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -47,7 +55,7 @@ export function guardRequest(req,hosted,now=Date.now()){
 
 const allowed=new Set(['nome','empresa','telefone','email','servico','pessoas','cidade','data','mensagem','ciente',
   'pedido','website','form','landing','referrer','utm_source','utm_medium','utm_campaign','utm_term',
-  'utm_content','utm_id','campaign_id','fbclid','gclid','msclkid','gbraid','wbraid']);
+  'utm_content','utm_id','campaign_id','ad_group_id','ad_id','ad_user_data','fbclid_at','fbclid','gclid','msclkid','gbraid','wbraid']);
 export function safeFields(input){
   return input && typeof input==='object' && !Array.isArray(input) && !input.website &&
     Object.entries(input).every(([k,v])=>allowed.has(k)&&typeof v==='string'&&

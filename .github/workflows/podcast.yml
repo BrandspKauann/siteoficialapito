@@ -1,0 +1,34 @@
+name: Sincronizar podcast da Apito
+on:
+  workflow_dispatch:
+  schedule:
+    # 22h30 em São Paulo, com uma nova conferência doze horas depois.
+    - cron: '30 1,13 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: podcast-apito
+  cancel-in-progress: false
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run sync:podcast
+      - run: node --test test/podcast.test.mjs
+      - name: Salvar apenas as mudanças do catálogo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/videos.json; then exit 0; fi
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/data/videos.json" \
+            -f message='Atualiza episódios do podcast da Apito' \
+            -f sha="$(git rev-parse HEAD:data/videos.json)" \
+            -f content="$(base64 -w0 data/videos.json)" --silent

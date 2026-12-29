@@ -6,6 +6,8 @@ import guias from './data/guias-editoriais.json' with { type: 'json' };
 import {home,homeFaq} from './views.mjs';
 import {aboutImages} from './quem-somos.mjs';
 import {guideImages,serviceGuides} from './guias-servicos.mjs';
+import {podcastCatalog,createPodcastCache,readArchive} from './podcast.mjs';
+import {podcastPage} from './podcast-page.mjs';
 import {frame,archive,groupPage,content,contactPage,isPost} from './pages.mjs';
 import {cleanPath,esc,groups,homepage,contact,blog,directory} from './catalog.mjs';
 import {siteHeaders,guardRequest} from './form-security.mjs';
@@ -16,9 +18,19 @@ const port=Number(process.env.PORT||4173);
 const hosted = Boolean(process.env.VERCEL);
 const origin = hosted ? new URL(process.env.SITE_URL || 'https://'+(process.env.VERCEL_PROJECT_PRODUCTION_URL && process.env.VERCEL_ENV==='production' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_URL)).origin : 'http://localhost:'+port;
 const indexable = process.env.VERCEL_ENV==='production' && Boolean(process.env.SITE_URL);
+const container=process.env.GTM_CONTAINER_ID?.trim()||'';
+const measure=hosted && indexable && origin==='https://www.apitodemestre.com.br' && /^GTM-[A-Z0-9]{5,12}$/.test(container);
+const pixelId=process.env.META_PIXEL_ID?.trim()||'';
+const pixelAttribute=/^[1-9]\d{5,19}$/.test(pixelId)?' data-pixel="'+pixelId+'"':'';
+const trackingHead=measure?'<link rel="stylesheet" href="/medicao.css"><script src="/medicao.js" data-container="'+container+'"'+pixelAttribute+' defer></script>':'';
 const robots = indexable ? 'index, follow' : 'noindex, nofollow';
 const publicDir=path.join(root,'public');
 const rows=JSON.parse(readFileSync(path.join(root,'data/pages.json'),'utf8').replace(/^\uFEFF/,''));
+const hatStory=rows.find(p=>p.path==='/conheca-a-historia-do-chapeu/');
+if(hatStory)hatStory.description='Conheça a história do chapéu e sua relação com o samba. A Apito de Mestre realiza shows e treinamentos musicais. Não vendemos chapéus ou acessórios.';
+const privacy=rows.find(p=>p.path==='/politica-de-privacidade/');
+if(measure&&privacy)privacy.sections.push({heading:'Preferências de medição de campanhas',text:
+ 'Com sua permissão, usamos cookies, identificadores de clique e dados do pedido, como valor da venda e data, para medir o resultado das campanhas no Google e na Meta. A autorização de contato é independente. Você pode pedir uma proposta mesmo recusando a medição. A opção Preferências de medição no rodapé permite mudar sua escolha para as próximas visitas neste navegador. Para solicitações sobre dados já enviados, escreva para contato@apitodemestre.com.br.'});
 const map=new Map();
 for(const p of rows){const key=cleanPath(p.path);if(key)map.set(key,{...p,path:key});}
 for(const guide of guias){
@@ -30,6 +42,8 @@ for(const p of [homepage,contact,blog,directory,...Object.entries(groups).map(([
   map.set(p.path,{...map.get(p.path),...p});
 }
 const pages=[...map.values()];
+const podcastSeed=podcastCatalog(map.get('/podcast/'));
+const podcast=(indexable||process.env.APITO_PODCAST_LIVE==='1')?createPodcastCache(podcastSeed,fetch,Date.now,readArchive):async()=>podcastSeed;
 const redirectsFile=path.join(root,'data/redirects.json');
 const redirects=Object.fromEntries(Object.entries(existsSync(redirectsFile)?JSON.parse(readFileSync(redirectsFile,'utf8')):{}).map(([from,to])=>[cleanPath(from),to]));
 const assetMapFile=path.join(root,'data/media-acervo.json');
@@ -90,7 +104,7 @@ function doc(p,body,canonicalPath=p.path){
     p.path==='/quem-somos/' ? '/media/quem-vivencia.webp' : assetMap[p.image]||'/media/hero.webp');
   const graph=[org,web,primary];
   const isEditorial=isPost(p)||p.path===blog.path;
-  const stylesheets=guide ? ['quem-somos.css','guias-servicos.css'] : p.path==='/quem-somos/' ? ['quem-somos.css'] : isEditorial ? ['editorial.css'] : [];
+  const stylesheets=p.path==='/podcast/' ? ['podcast.css'] : guide ? ['quem-somos.css','guias-servicos.css'] : p.path==='/quem-somos/' ? ['quem-somos.css'] : isEditorial ? ['editorial.css'] : [];
   const editorialStyle=stylesheets.map(name=>'<link rel="stylesheet" href="/'+name+'">').join('');
   const faq=p.path==='/' ? homeFaq : guide?.faq;
   if(faq)graph.push({'@type':'FAQPage','@id':url+'#perguntas',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});
@@ -101,7 +115,7 @@ function doc(p,body,canonicalPath=p.path){
     graph.push({'@type':'BreadcrumbList',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
   }
   if(isPost(p))graph.push({'@type':'BlogPosting',mainEntityOfPage:{'@id':primary['@id']},headline:p.title,publisher:{'@id':id},image,...(p.author?{author:{'@type':/^(redação|equipe|apito)/i.test(p.author)?'Organization':'Person',name:p.author}}:{}),...(day(p.updated)?{dateModified:day(p.updated)}:{}),...(day(p.published)?{datePublished:day(p.published)}:{})});
-  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><meta name="robots" content="'+robots+'"><link rel="canonical" href="'+esc(url)+'"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="'+(isPost(p)?'article':'website')+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:image" content="'+esc(image)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc(image)+'">'+(p.path==='/'?'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo da Apito de Mestre">':'')+'<link rel="icon" href="/media/logo.webp"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/interior.css">'+editorialStyle+(p.path==='/'?'<link rel="preload" as="image" media="(min-width:641px)" href="/media/capa-vivencia.webp" fetchpriority="high"><link rel="preload" as="image" media="(max-width:640px)" href="/media/capa-vivencia-mobile.webp" fetchpriority="high">':'')+'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script><script src="/site.js" defer></script><script src="/orcamento.js" defer></script></head><body>'+body+'</body></html>';
+  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"><meta name="robots" content="'+robots+'"><link rel="canonical" href="'+esc(url)+'"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="'+(isPost(p)?'article':'website')+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:image" content="'+esc(image)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc(image)+'">'+(p.path==='/'?'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo da Apito de Mestre">':'')+'<link rel="icon" href="/media/logo.webp"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/interior.css">'+editorialStyle+(p.path==='/'?'<link rel="preload" as="image" media="(min-width:641px)" href="/media/capa-vivencia.webp" fetchpriority="high"><link rel="preload" as="image" media="(max-width:640px)" href="/media/capa-vivencia-mobile.webp" fetchpriority="high">':'')+'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script>'+(['/erro/','/pedido-salvo/'].includes(p.path)?'':trackingHead)+'<script src="/site.js" defer></script><script src="/orcamento.js" defer></script></head><body>'+body+'</body></html>';
 }
 function send(res,status,type,body,head=false){res.writeHead(status,{'Content-Type':type,'Content-Length':Buffer.byteLength(body)});res.end(head?undefined:body);}
 function errorPage(res,num,title,head=false){const p={path:'/erro/',title,description:title};send(res,num,'text/html; charset=utf-8',doc(p,frame('<div class="inner-wrap article-title"><h1>'+esc(title)+'</h1><p><a href="/mapa-do-site/">Explorar o mapa do site →</a></p></div>')),head);}
@@ -147,7 +161,7 @@ function serveAsset(req,res,file){
  const stream=createReadStream(file,{start,end});stream.on('error',()=>res.destroy());res.on('close',()=>stream.destroy());stream.pipe(res);
 }
 export async function handler(req,res){
- siteHeaders(res);res.setHeader('X-Robots-Tag',robots);
+ siteHeaders(res,measure);res.setHeader('X-Robots-Tag',robots);
  try{
  const u=new URL(req.url,origin);
  if(hosted && u.searchParams.has('__sitepath')){u.pathname='/'+u.searchParams.get('__sitepath').replace(/^\/+/, '');u.searchParams.delete('__sitepath');}
@@ -170,13 +184,18 @@ export async function handler(req,res){
  if(/^\/pedido-salvo\/(?:[0-9a-f-]{36}|[0-9a-f]{32}\.[0-9a-f]{32})\/$/.test(key)){
  const id=key.split('/')[2],saved=hosted ? await lookupHosted(id) : db.prepare('SELECT 1 FROM solicitacoes WHERE protocolo=?').get(id);
  if(!saved){errorPage(res,404,'Pedido não encontrado',head);return;}res.setHeader('Cache-Control','no-store');
- send(res,200,'text/html; charset=utf-8',doc(contact,frame('<div class="inner-wrap article-title"><h1>Pedido salvo.</h1><p>Sua solicitação foi registrada. Protocolo '+esc(id.slice(0,8).toUpperCase())+'.</p><a class="primary-ap" href="/">Voltar ao início</a></div>')),head);return;}
+ send(res,200,'text/html; charset=utf-8',doc({...contact,path:'/pedido-salvo/'},frame('<div class="inner-wrap article-title"><h1>Pedido salvo.</h1><p>Sua solicitação foi registrada. Protocolo '+esc(id.slice(0,8).toUpperCase())+'.</p><a class="primary-ap" href="/">Voltar ao início</a></div>')),head);return;}
  const numbered=key.match(/^(.*)\/page\/(\d+)\/$/);
  if(numbered&&map.has(numbered[1]+'/')){key=numbered[1]+'/';u.searchParams.set('pagina',numbered[2]);}
  const p=map.get(key);if(!p){errorPage(res,404,'Página não encontrada',head);return;}
  if(!u.pathname.endsWith('/')){res.writeHead(308,{Location:u.pathname+'/'+u.search});res.end();return;}
  let body;
- if(key==='/')body=home();else if(key===contact.path)body=contactPage(contact);else if(groups[key])body=groupPage(p,map);
+ if(key==='/')body=home(await podcast());
+ else if(key==='/podcast/'){
+   body=podcastPage(p,await podcast());
+   res.setHeader('X-Podcast-Source',podcast.source?.()||'local');
+ }
+ else if(key===contact.path)body=contactPage(contact);else if(groups[key])body=groupPage(p,map);
  else if(key===blog.path)body=archive(p,blogEntries,u);
  else if(key===directory.path)body=archive(p,pages.filter(x=>x.path!==key).sort((a,b)=>a.title.localeCompare(b.title,'pt-BR')),u,36);
  else if(['category','tag','author'].includes(p.type)){

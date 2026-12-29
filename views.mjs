@@ -1,8 +1,16 @@
 import videoCatalog from './data/videos.json' with {type:'json'};
 import {esc,services} from './catalog.mjs';
 
-function videoRail(key, title, source, linkLabel){
-  const cards=videoCatalog[key].map(({id,title})=>`<a class="screen-card" href="https://www.youtube.com/watch?v=${id}" data-ap-video="${id}" data-ap-title="${esc(title)}"><div class="screen-thumb"><img loading="lazy" width="480" height="270" src="/media/youtube/${id}.jpg" alt=""><span aria-hidden="true">▶</span></div><h3>${esc(title)}</h3></a>`).join('');
+export function gallery(){return `<dialog class="ap-gallery" id="ap-gallery" aria-labelledby="ap-gallery-title">
+       <div class="ap-gallery-head"><h2 id="ap-gallery-title">A experiência Apito de Mestre</h2><button type="button" data-ap-close aria-label="Fechar galeria">×</button></div>
+       <div class="ap-gallery-stage"><img data-ap-photo alt="" width="1100" height="620"></div>
+       <div class="ap-gallery-nav"><button type="button" data-ap-prev aria-label="Foto anterior">←</button><span data-ap-caption aria-live="polite"></span><button type="button" data-ap-next aria-label="Próxima foto">→</button></div>
+       <a class="ap-video-direct" hidden target="_blank" rel="noopener noreferrer">Abrir vídeo no YouTube ${arrow}</a>
+    </dialog>`;}
+const localThumbs=new Set([...videoCatalog.videos,...videoCatalog.podcast].filter(v=>!v.remote).map(v=>v.id));
+export function videoThumb(id){return localThumbs.has(id)?"/media/youtube/"+id+".jpg":"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";}
+function videoRail(key, title, source, linkLabel,items=videoCatalog[key]){
+  const cards=items.map(({id,title})=>`<a class="screen-card" href="https://www.youtube.com/watch?v=${id}" data-ap-video="${id}" data-ap-title="${esc(title)}"><div class="screen-thumb"><img loading="lazy" width="480" height="270" src="${videoThumb(id)}" alt=""><span aria-hidden="true">▶</span></div><h3>${esc(title)}</h3></a>`).join('');
   return `<section class="screen-rail" aria-labelledby="title-${key}"><header><h2 id="title-${key}">${title}</h2><div class="screen-actions"><a href="${source}" target="_blank" rel="noopener">${linkLabel} ↗</a><button type="button" data-step="-1" aria-label="Anterior: ${title}" aria-controls="rail-${key}">←</button><button type="button" data-step="1" aria-label="Próximo: ${title}" aria-controls="rail-${key}">→</button></div></header><div class="screen-track" id="rail-${key}" tabindex="0" aria-label="${title}">${cards}</div></section>`;
 }
 const palestra = '/palestra-motivacional-para-empresas/';
@@ -104,7 +112,7 @@ const photos = [
   ['batucada.webp','A percussão da Apito'],
   ['equipe.webp','Artistas da Apito de Mestre']
 ];
-export function home() {
+export function home(episodes=videoCatalog.podcast) {
   return `${header(true)}<main id="conteudo" class="ap-home">
     <section class="ap-hero" aria-labelledby="ap-hero-title">
       <div class="ap-hero-media" aria-hidden="true"><picture><source media="(max-width:640px)" srcset="/media/capa-vivencia-mobile.webp"><img class="ap-hero-image" src="/media/capa-vivencia.webp" alt="" width="1280" height="853" fetchpriority="high"></picture></div>
@@ -150,13 +158,8 @@ export function home() {
     <section class="ap-cta"><div class="ap-wrap"><h2>Vamos planejar<br>seu <em>evento?</em></h2><a href="/contato/" class="ap-primary">Fale com a gente ${arrow}</a></div></section>
     <div class="ap-screens" id="videos-e-podcast"><div class="ap-wrap">
       ${videoRail('videos','Apito no YouTube','https://www.youtube.com/@ApitodeMestre/videos','Ver canal')}
-      ${videoRail('podcast','Podcast Apito de Mestre','/podcast/','Ver episódios')}
+      ${videoRail('podcast','Podcast Apito de Mestre','/podcast/','Ver episódios',episodes.slice(0,8))}
     </div></div>
-    <dialog class="ap-gallery" id="ap-gallery" aria-labelledby="ap-gallery-title">
-       <div class="ap-gallery-head"><h2 id="ap-gallery-title">A experiência Apito de Mestre</h2><button type="button" data-ap-close aria-label="Fechar galeria">×</button></div>
-       <div class="ap-gallery-stage"><img data-ap-photo alt="" width="1100" height="620"></div>
-       <div class="ap-gallery-nav"><button type="button" data-ap-prev aria-label="Foto anterior">←</button><span data-ap-caption aria-live="polite"></span><button type="button" data-ap-next aria-label="Próxima foto">→</button></div>
-       <a class="ap-video-direct" hidden target="_blank" rel="noopener noreferrer">Abrir vídeo no YouTube ${arrow}</a>
-    </dialog>
+    ${gallery()}
   </main>${footer()}`;
 }

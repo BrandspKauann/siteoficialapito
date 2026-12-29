@@ -21,7 +21,10 @@ async function registerCrm(key,lead){
   const reference=createHash('sha256').update(JSON.stringify([key,nome,telefone,email,empresa,servico,pessoas,cidade,data,mensagem])).digest('hex').slice(0,32);
   const {landing,referrer,form,...attribution}=origin;
   attribution.click_signals=clicks.filter(k=>origin[k]);
-  for(const k of clicks)delete attribution[k];
+  for(const k of clicks){
+    if(attribution.ad_user_data!=='GRANTED'||k==='msclkid'||!/^[a-zA-Z0-9_.~-]{1,512}$/.test(origin[k]||''))delete attribution[k];
+  }
+  if(!attribution.fbclid)delete attribution.fbclid_at;
   try{attribution.referrer_host=new URL(referrer).hostname;}catch{}
   const timestamp=String(Date.now());
   const body=JSON.stringify({reference,name:nome,company:empresa,phone:telefone,email,service:servico,
@@ -35,7 +38,7 @@ async function registerCrm(key,lead){
   if(!response.ok)throw Error('CRM indisponível');
   const saved=await response.json();
   if(!saved.id||(!saved.dealId && saved.review!==true))throw Error('Sem confirmação do CRM');
-  return {status:201,protocolo:receipt(reference,token)};
+  return {status:201,protocolo:receipt(reference,token),eventId:createHash('sha256').update('lead:'+reference).digest('hex').slice(0,32)};
 }
 export function openLeads(folder){
   mkdirSync(folder,{recursive:true});
@@ -56,7 +59,10 @@ export function validateLead(input){
   if(lead.data&&(!/^\d{4}-\d{2}-\d{2}$/.test(lead.data)||isNaN(Date.parse(lead.data))||new Date(lead.data).toISOString().slice(0,10)!==lead.data))invalid.data='Confira a data do evento.';
   if(input.ciente!=='sim')invalid.ciente='Confirme que leu as informações sobre o uso dos dados.';
   const attribution={};
-  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','campaign_id',...clicks,'landing','referrer','form']){const v=val(k,400);if(v)attribution[k]=v;}
+  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','campaign_id','ad_group_id','ad_id','landing','referrer','form']){const v=val(k,400);if(v)attribution[k]=v;}
+  for(const k of clicks)if(input[k] && input[k].length<=512)attribution[k]=val(k,512);
+  if(input.ad_user_data!==undefined)attribution.ad_user_data=input.ad_user_data==='GRANTED'?'GRANTED':'DENIED';
+  if(attribution.fbclid && /^\d{13}$/.test(input.fbclid_at||''))attribution.fbclid_at=Number(input.fbclid_at);
   return {lead:{...lead,attribution},invalid};
 }
 export async function register(db,input){
@@ -70,6 +76,9 @@ export async function register(db,input){
     try {
       return await registerCrm(key,lead);
     }catch{return {status:503,error:'Não foi possível registrar seu pedido. Tente novamente ou fale conosco pelo WhatsApp.'};}
+  }
+  if(lead.attribution.ad_user_data!=='GRANTED'){
+    for(const k of [...clicks,'fbclid_at'])delete lead.attribution[k];
   }
   db.prepare('INSERT INTO solicitacoes VALUES (?,?,?,?) ON CONFLICT(pedido) DO NOTHING').run(id,key,new Date().toISOString(),JSON.stringify(lead));
   const row=db.prepare('SELECT protocolo FROM solicitacoes WHERE pedido=?').get(key);

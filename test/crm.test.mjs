@@ -34,6 +34,15 @@ test('os pedidos hospedados exigem confirmação do CRM e mantêm a referência 
   assert.equal(sent[0].attendance,payload.cidade);
   assert.equal(sent[0].eventDate,payload.data);
   assert.equal(sent[0].message,payload.mensagem);
+  const tracked={...payload,ad_id:'123',ad_group_id:'234',ad_user_data:'GRANTED',fbclid_at:String(Date.now())};
+  const consented=await register(null,tracked);
+  assert.equal(first.eventId,consented.eventId);
+  assert.notEqual(first.eventId,first.protocolo);
+  assert.equal(sent.at(-1).attribution.fbclid,'privado');
+  assert.equal(sent.at(-1).attribution.ad_id,'123');
+  await register(null,{...tracked,ad_user_data:'DENIED'});
+  assert.equal(sent.at(-1).attribution.fbclid,undefined);
+  assert.equal(sent.at(-1).attribution.fbclid_at,undefined);
   request.mock.mockImplementation(async()=>Response.json({}));
   assert.equal((await register(null,payload)).status,503);
 });

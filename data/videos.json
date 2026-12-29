@@ -36,15 +36,15 @@
   "podcast": [
     {
       "id": "W71k8Ihz9gY",
-      "title": "EP24 | Massoterapia no Dia a Dia: Mais Saúde, Performance e Longevidade | Tiago Batatinha"
+      "title": "EP23 | Massoterapia no Dia a Dia: Mais Saúde, Performance e Longevidade | Tiago Batatinha"
     },
     {
       "id": "b6h3XCYqtVA",
-      "title": "EP23 | Virtudes para Líder: Como Praticar? | Marcio Moroni"
+      "title": "EP22 | Virtudes para Líder: Como Praticar? | Marcio Moroni"
     },
     {
       "id": "DioyLLR2TBk",
-      "title": "EP22 | Marketing Sob Medida: Como Criar e Executar | Thais Sigolo e Ivania Almeida"
+      "title": "EP21 | Marketing Sob Medida: Como Criar e Executar | Thais Sigolo e Ivania Almeida"
     },
     {
       "id": "m5DhSZiVkUE",
@@ -65,6 +65,81 @@
     {
       "id": "aWjUwzjXsoA",
       "title": "EP16 | O poder da oratória | JB Oliveira"
+    },
+    {
+      "id": "W1khayfxT_U",
+      "title": "EP15 | Quem lidera também desperta",
+      "remote": true
+    },
+    {
+      "id": "e85o9O6Sms0",
+      "title": "EP14 | Gestão que transforma resultados | Soraia Mendonça",
+      "remote": true
+    },
+    {
+      "id": "RmWF3EecqqM",
+      "title": "EP13 | Comunicação que transmite seu valor | Catarina Marcato",
+      "remote": true
+    },
+    {
+      "id": "akr9SWmRUOw",
+      "title": "EP12 | Finanças em ordem na vida e nos negócios | Marcos Vinicius",
+      "remote": true
+    },
+    {
+      "id": "YYKMJp2tOxw",
+      "title": "EP11 | O poder de um mentor para os seus roteiros | Rafael Escobar",
+      "remote": true
+    },
+    {
+      "id": "9zyBlazNKrw",
+      "title": "EP10 | Treino para pessoas 40+ e seus benefícios | Jessika Camargo",
+      "remote": true
+    },
+    {
+      "id": "5zXNx9DjVvI",
+      "title": "EP09 | Vendas neurais | Marcelo Coutinho",
+      "remote": true
+    },
+    {
+      "id": "mxQke84YsTE",
+      "title": "EP08 | Movimento, performance e longevidade | Hugo Eiti",
+      "remote": true
+    },
+    {
+      "id": "m0liX2v1TIg",
+      "title": "EP07 | Gestão de aprendizagem | Elaine Guzzo",
+      "remote": true
+    },
+    {
+      "id": "M7BetG3gGnc",
+      "title": "EP06 | Comportamento humano, carreira e mundo corporativo | Silmara Meira",
+      "remote": true
+    },
+    {
+      "id": "yMnDkOULd_8",
+      "title": "EP05 | Além do que os olhos veem: Inclusão nas Equipes | Bruno Branco",
+      "remote": true
+    },
+    {
+      "id": "MftuM0WXtf8",
+      "title": "EP04 | Cultura, talentos e alta performance | Elisabete Oliveira",
+      "remote": true
+    },
+    {
+      "id": "cxyjx3KOZoI",
+      "title": "EP03 | Liderança Humanizada: como cobrar resultados sem destruir pessoas | Camila Carvalho",
+      "remote": true
+    },
+    {
+      "id": "_c2Bh5GIDKU",
+      "title": "EP02 | Como liderar pessoas em tempos de mudanças | Felipe Cavalcante",
+      "remote": true
+    },
+    {
+      "id": "XVa6CDC667w",
+      "title": "EP01 | O Início de um Sonho | Ana Rosa",
+      "remote": true
     }
   ]
 }

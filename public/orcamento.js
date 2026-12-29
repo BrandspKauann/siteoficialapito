@@ -1,19 +1,60 @@
 (()=>{const query=new URLSearchParams(location.search);
-const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','campaign_id','gclid','gbraid','wbraid','msclkid','fbclid'];
+const clickKeys=['gclid','gbraid','wbraid','msclkid','fbclid'];
+const permitted=()=>window.apitoMedicao?.()===true;
+for(const [key,alternatives] of Object.entries({
+ campaign_id:['campaignid','gad_campaignid'],ad_group_id:['adgroupid','adgroup_id','adset_id','adsetid'],ad_id:['creative','adid']
+})){
+ const value=[key,...alternatives].map(k=>query.get(k)).find(v=>/^[1-9]\d{0,24}$/.test(v||''));
+ if(value)query.set(key,value);
+}
+const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','campaign_id','ad_group_id','ad_id',...clickKeys];
 let origin={};try{origin=JSON.parse(sessionStorage.getItem('apito-origem')||'{}')}catch{}
+if(!origin||typeof origin!=='object')origin={};
 if(!origin.landing||keys.some(k=>query.has(k))){
  origin={landing:location.pathname};
  try{if(document.referrer)origin.referrer=new URL(document.referrer).origin}catch{}
- for(const k of keys)if(query.has(k))origin[k]=query.get(k).slice(0,400);
- try{sessionStorage.setItem('apito-origem',JSON.stringify(origin))}catch{}
+ for(const k of keys){
+  const v=query.get(k);
+  if(!v||/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(v)||/^\{.+\}$/.test(v))continue;
+  if(clickKeys.includes(k)&&!/^[a-zA-Z0-9_.~-]{1,512}$/.test(v))continue;
+  origin[k]=v.slice(0,clickKeys.includes(k)?512:400);
+ }
+ if(origin.fbclid)origin.fbclid_at=String(Date.now());
 }
-// Os eventos ficam disponíveis para o gerenciador de tags na migração.
-// A prévia não carrega scripts de analytics nem inclui dados de contato.
-const track=event=>(window.dataLayer??=[]).push({event});
-document.addEventListener('click',e=>{
- const link=e.target.closest?.('a[href]');
- if(link?.hostname==='wa.me')track('whatsapp_click');
-});
+function persist(){
+ const saved={...origin};
+ if(!permitted()){
+  for(const key of clickKeys)if(saved[key])saved[key]='!';
+  delete saved.fbclid_at;
+ }
+ try{sessionStorage.setItem('apito-origem',JSON.stringify(saved))}catch{}
+}
+persist();
+document.addEventListener('apito-consent',persist);
+function track(event){
+ if(permitted())(window.dataLayer??=[]).push({event});
+}
+const recordedLeads=new Set();
+function recorded(data,form,consentAtSubmit){
+ const event_id=data.eventId||form.elements.pedido.value;
+ if(!consentAtSubmit||!permitted()||!event_id||recordedLeads.has(event_id))return;
+ recordedLeads.add(event_id);
+ try{
+  const key='apito-lead:'+event_id;
+  if(sessionStorage.getItem(key))return;
+  sessionStorage.setItem(key,'1');
+ }catch{}
+ const meta=Promise.resolve().then(()=>window.apitoMetaLead?.(data.eventId)).catch(()=>{});
+ const gtm=new Promise(resolve=>{
+  const done=()=>{clearTimeout(timer);resolve()};
+  const timer=setTimeout(done,1100);
+  try{
+   (window.dataLayer??=[]).push({event:'generate_lead',event_id,transaction_id:event_id,
+    form_type:form.elements.namedItem('form').value,eventCallback:done,eventTimeout:1000});
+  }catch{done()}
+ });
+ return Promise.all([gtm,meta]);
+}
 const contactPage = Boolean(document.querySelector('main #quote'));
 if(!location.pathname.startsWith('/pedido-salvo/')&&document.querySelector('main')&&document.title.indexOf('Página não encontrada')<0){
  const dialog=document.createElement('dialog');
@@ -38,7 +79,7 @@ if(!location.pathname.startsWith('/pedido-salvo/')&&document.querySelector('main
   seen=true;
   try{sessionStorage.setItem('apito-convite','1')}catch{}
  });
- if(!contactPage)setTimeout(show,5000);
+ if(!contactPage&&location.pathname!=='/conheca-a-historia-do-chapeu/')setTimeout(show,5000);
 }
 const panel=document.querySelector('#wa-panel'), launcher=document.querySelector('.wa-launch');
 let opener=launcher;
@@ -61,28 +102,50 @@ if(panel&&launcher){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle(false);});
  panel.querySelector('[name=pedido]').value=crypto.randomUUID();
 }
+// Register last so opening the in-page form is not counted as leaving for WhatsApp.
+document.addEventListener('click',e=>{
+ if(!e.defaultPrevented && e.target.closest?.('a[href]')?.hostname==='wa.me')track('whatsapp_click');
+},{passive:true});
 for(const form of document.querySelectorAll('#quote,#invite-quote,.wa-form')){
 const whatsapp=form.classList.contains('wa-form');
+if(form.id!=='quote'){
+ const extra=document.createElement('details');
+ extra.className='quote-extra';
+ extra.innerHTML='<summary>Dados do evento (opcional)</summary>'+
+  '<label>Empresa<input name="empresa" autocomplete="organization" maxlength="160"></label>'+
+  '<label>Cidade do evento<input name="cidade" maxlength="100"></label>'+
+  '<label>Data prevista<input name="data" type="date"></label>'+
+  (whatsapp?'':'<label>Participantes<input name="pessoas" type="number" min="1" max="999999"></label>');
+ form.querySelector('[name=ciente]').closest('label').before(extra);
+}
 if(!form.elements.namedItem('website')){
  const trap=document.createElement('input');
  trap.name='website';trap.hidden=true;trap.tabIndex=-1;trap.autocomplete='off';trap.setAttribute('aria-hidden','true');
  form.append(trap);
 }
 const capture={form:whatsapp?'whatsapp':form.id==='quote'?'contato':'popup'};
-for(const k of [...keys,'referrer','landing'])if(typeof origin[k]==='string')capture[k]=origin[k];
+for(const k of [...keys,'referrer','landing'])if(!clickKeys.includes(k)&&typeof origin[k]==='string')capture[k]=origin[k];
 for(const [k,v] of Object.entries(capture)){const el=document.createElement('input');el.type='hidden';el.name=k;el.value=v;form.append(el);}
 const status=form.querySelector(whatsapp?'.wa-status':'#quote-status,.invite-status');const send=form.querySelector('button[type=submit]');const original=send.innerHTML;
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(send.disabled)return;send.disabled=true;send.textContent='Salvando…';status.textContent='';
  form.querySelectorAll('[data-error]').forEach(x=>x.textContent='');
- try{const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form))),signal:AbortSignal.timeout(15000)});
+ try{
+ const payload=Object.fromEntries(new FormData(form));
+ payload.ad_user_data=permitted()?'GRANTED':'DENIED';
+ for(const k of clickKeys)if(origin[k])payload[k]=permitted()?origin[k]:'!';
+ if(permitted()&&origin.fbclid_at)payload.fbclid_at=origin.fbclid_at;
+ const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
  const data=await response.json();
  if(!response.ok||!data.protocolo){for(const [k,v] of Object.entries(data.fields||{})){const el=form.querySelector('[data-error="'+CSS.escape(k)+'"]');if(el)el.textContent=v;}throw Error(Object.values(data.fields||{}).join(' ')||data.error||'O pedido ainda não foi confirmado. Tente novamente.');}
- track('generate_lead');
+ await recorded(data,form,payload.ad_user_data==='GRANTED');
  if(whatsapp){
+  track('whatsapp_click');
   const v=Object.fromEntries(new FormData(form));
   form.querySelector('[name=pedido]').value=crypto.randomUUID();
-  const message='Olá, equipe Apito de Mestre! Meu nome é '+v.nome.trim()+'. Tenho interesse em '+v.servico+(v.pessoas?' para '+v.pessoas+' pessoas':'')+'. Meu WhatsApp é '+v.telefone.trim()+'.';
+  // Never share the signed receipt or advertising IDs in WhatsApp.
+  const ref=/^([a-f0-9]{32})[.][a-f0-9]{32}$/.exec(data.protocolo)?.[1];
+  const message='Olá, equipe Apito de Mestre! Meu nome é '+v.nome.trim()+'. Tenho interesse em '+v.servico+(v.pessoas?' para '+v.pessoas+' pessoas':'')+'. Meu WhatsApp é '+v.telefone.trim()+'.'+(ref?'\nRef: AP-'+ref:'');
   send.disabled=false;send.innerHTML=original;
   location.assign('https://wa.me/5511978426658?text='+encodeURIComponent(message));return;
  }
