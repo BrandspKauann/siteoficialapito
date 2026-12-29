@@ -1,3 +1,4 @@
+import {photosFor,photoTag} from './fotografias.mjs';
 import {esc} from './catalog.mjs';
 
 const pillars = [
@@ -15,9 +16,9 @@ const experiences = [
 ];
 
 export const aboutImages = [
-  'quem-vivencia', 'equipe', 'anselmo', 'palestras',
+  'quem-vivencia', 'equipe', 'anselmo',
   ...experiences.map(item => item.image), 'quem-ana-rosa'
-].map(name => '/media/' + name + '.webp');
+].map(name => '/media/' + name + '.webp').concat(photosFor('/quem-somos/').session.src);
 
 const preparation = [
   ['Conversa sobre o evento', 'A primeira pergunta é o que você quer que aconteça com o público. Integrar duas equipes que acabaram de se conhecer exige uma condução diferente de reunir parceiros para celebrar uma conquista. Data, cidade, perfil dos convidados e tempo de programação ajudam a fazer essa escolha.'],
@@ -71,7 +72,7 @@ export function aboutPage(page, breadcrumbs) {
 
     <section class="qs-method" id="metodo-ritmo"><div class="qs-shell qs-method-inner">
       <div class="qs-method-intro"><h2>O Método <em>RITMO.</em></h2><p>Quando a caixa se adianta ou o surdo muda a marcação, o grupo inteiro percebe. É desse tipo de experiência que nascem as conversas sobre responsabilidade, integração, tempo, método e objetivo.</p>
-        <figure><img src="/media/palestras.webp" alt="Durante a vivência, um participante fala ao microfone enquanto o facilitador escuta" width="1100" height="733" loading="lazy"></figure>
+        <figure>${photoTag(photosFor('/quem-somos/').session)}</figure>
         <p>Em um encontro da Algar Telecom, 750 participantes tocaram juntos em 30 minutos. Veja <a href="/dinamica-team-building-com-bateria-de-escola-de-samba/">como a equipe conduz a dinâmica com bateria</a>, da distribuição dos instrumentos à apresentação.</p>
       </div>
       <div class="qs-pillars">${pillars.map(([name, detail], index) => `<details name="pilares-apito"${index === 0 ? ' open' : ''}><summary><span class="qs-initial" aria-hidden="true">${name[0]}</span><span>${name}</span><i aria-hidden="true"></i></summary><p>${detail}</p></details>`).join('')}</div>

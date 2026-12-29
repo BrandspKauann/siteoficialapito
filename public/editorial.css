@@ -103,6 +103,8 @@
 .ed-tags a { border: 1px solid var(--ed-rule); border-radius: 18px; padding: .25em .8em; text-decoration: none; font-size: .85rem; }
 .ed-related { border-top: 1px solid var(--ed-rule); margin-top: 3.7rem; padding-top: 2rem; }
 .ed-related > h2 { margin-bottom: 1.2rem; }
+.ed-related .ed-card > a { border-top: 2px solid var(--ed-red); padding-bottom: .75rem; }
+.ed-related .ed-card h3::after { content: ' ↗'; color: var(--ed-red); }
 .ed-back { display: inline-block; margin-top: 2rem; }
 @media(max-width:850px) {
   .ed-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }

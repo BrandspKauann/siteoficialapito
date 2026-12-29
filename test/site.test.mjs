@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {once} from 'node:events';
 import {DatabaseSync} from 'node:sqlite';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'node:net';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -21,6 +21,40 @@ test('Prévia, endereços publicados e pedidos locais',async t=>{
  await Promise.race([once(proc.stdout,'data'),once(proc,'exit').then(()=>{throw Error('Servidor encerrou')})]);
  const base='http://localhost:'+port;
  const request=(p,options)=>fetch(base+p,options);
+ await t.test('Fotos de conteúdo sem reaproveitamento entre páginas, incluindo a abertura e os guias',async()=>{
+  const load=name=>JSON.parse(readFileSync(join(root,'data',name),'utf8'));
+  const pages=[...load('pages.json'),...load('guias-editoriais.json')];
+  const seen=new Map();
+  const images=new Map();
+  const check=(src,path)=>{
+    const bytes=readFileSync(join(root,'public',src));
+    const hash=createHash('sha256').update(bytes).digest('hex');
+    assert.ok(!seen.has(hash),src+' aparece em '+path+' e '+seen.get(hash));
+    seen.set(hash,path);
+    images.set(src,path);
+  };
+  for(const page of pages){
+    if(!['post','article','hub','page','home','contact'].includes(page.type))continue;
+    const response=await request(page.path);
+    assert.equal(response.status,200,page.path);
+    if(response.redirected)continue;
+    const html=(await response.text()).split('<main')[1].split('</main>')[0];
+    for(const match of html.matchAll(/<img\b[^>]*?\ssrc="(\/(?:media|acervo)\/[^"]+)"/g)){
+      const src=match[1];
+      if(/^\/media\/(cliente-|youtube\/|logo\.)/.test(src))continue;
+      check(src,page.path);
+    }
+  }
+  for(const label of ['ritmo','encontro','palco'])check('/media/capa-'+label+'.webp','/');
+  for(const page of Object.values(load('fotografias.json'))){
+    for(const photo of Object.values(page)){
+      assert.ok(photo.alt.trim());
+      assert.ok(images.has(photo.src),'Foto sem uso '+photo.src);
+    }
+  }
+  assert.equal(images.get('/media/eventos.webp'),'/eventos/');
+  assert.equal(images.get('/media/palestras.webp'),'/podcast/');
+ });
  await t.test('Página do podcast com acervo, player, estilos e destaque na inicial',async()=>{
   const page=await request('/podcast/');
   assert.equal(page.status,200);

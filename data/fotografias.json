@@ -1,0 +1,880 @@
+{
+  "/bateria-escola-de-samba/": {
+    "cover": {
+      "src": "/media/fotos/bateria-escola-de-samba-350c72e9.webp",
+      "alt": "Bateria de escola de samba e passistas em apresentação no palco",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/roda-de-samba-raiz/": {
+    "cover": {
+      "src": "/media/fotos/roda-de-samba-raiz-d16f5684.webp",
+      "alt": "Músicos de chapéu branco tocam samba sob luz azul",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/grupo-de-pagode/": {
+    "cover": {
+      "src": "/media/fotos/grupo-de-pagode-553851b3.webp",
+      "alt": "Mãos de músico da Apito de Mestre tocando cavaquinho",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/show-de-passistas/": {
+    "cover": {
+      "src": "/media/fotos/show-de-passistas-205f40a5.webp",
+      "alt": "Passista com fantasia vermelha e rosa em apresentação ao vivo",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/show-samba-de-gafieira/": {
+    "cover": {
+      "src": "/media/fotos/show-samba-de-gafieira-7009aff0.webp",
+      "alt": "Casal dança samba de gafieira entre os convidados de uma festa",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/banda-para-festas/": {
+    "cover": {
+      "src": "/media/fotos/banda-para-festas-abfb12d0.webp",
+      "alt": "Banda da Apito de Mestre no palco sob luz verde",
+      "width": 1600,
+      "height": 1200
+    }
+  },
+  "/banda-para-casamento-e-atracao-musical-para-festa/": {
+    "cover": {
+      "src": "/media/fotos/banda-para-casamento-e-atracao-musical-para-05c6ffa8.webp",
+      "alt": "Noiva e noivo comemoram na pista de dança durante a festa de casamento",
+      "width": 1600,
+      "height": 1067
+    },
+    "section1": {
+      "src": "/media/fotos/banda-para-casamento-e-atracao-musical-para-section1-f92b0ca9.webp",
+      "alt": "Músicos da Apito abrem caminho para o casal na pista de dança",
+      "width": 1600,
+      "height": 1067
+    },
+    "section2": {
+      "src": "/media/fotos/banda-para-casamento-e-atracao-musical-para-section2-d3ae4364.webp",
+      "alt": "Noiva e convidados comemoram na pista de dança",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/bossa-nova-e-jazz/": {
+    "cover": {
+      "src": "/acervo/df682cabf4075f37f69d7c48.webp",
+      "alt": "Detalhe da guitarra durante apresentação de jazz",
+      "width": 1400,
+      "height": 933
+    }
+  },
+  "/chorinho-instrumental/": {
+    "cover": {
+      "src": "/media/fotos/chorinho-instrumental-4713bede.webp",
+      "alt": "Músicos de chorinho tocam juntos em uma apresentação intimista",
+      "width": 1200,
+      "height": 1600
+    }
+  },
+  "/aniversario/": {
+    "cover": {
+      "src": "/media/fotos/aniversario-b22497a2.webp",
+      "alt": "Aniversariante com músicos e passista da Apito de Mestre na festa",
+      "width": 1600,
+      "height": 1200
+    }
+  },
+  "/show-para-eventos-e-festas/": {
+    "cover": {
+      "src": "/media/fotos/show-para-eventos-e-festas-06abcca8.webp",
+      "alt": "Bateria reúne convidados na pista de dança em frente ao palco",
+      "width": 1000,
+      "height": 667
+    },
+    "section4": {
+      "src": "/media/fotos/show-para-eventos-e-festas-section4-fbdf002c.webp",
+      "alt": "Passista dança diante dos músicos em uma festa",
+      "width": 1600,
+      "height": 1067
+    },
+    "section5": {
+      "src": "/media/fotos/show-para-eventos-e-festas-section5-60ab1ce5.webp",
+      "alt": "Porta-bandeira e mestre-sala apresentam o pavilhão da Apito",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/live-tambores/": {
+    "cover": {
+      "src": "/media/fotos/live-tambores-81976495.webp",
+      "alt": "Percussionistas da Apito de Mestre durante apresentação ao vivo",
+      "width": 1600,
+      "height": 874
+    }
+  },
+  "/robo-de-led/": {
+    "cover": {
+      "src": "/acervo/640714bbe70ef2090fbb38fb.webp",
+      "alt": "Robô de LED diante do público em pista com luzes coloridas",
+      "width": 1400,
+      "height": 933
+    }
+  },
+  "/shows-de-samba-bandas-e-musicas-para-eventos/": {
+    "cover": {
+      "src": "/media/fotos/shows-de-samba-bandas-e-musicas-para-2feed48a.webp",
+      "alt": "Músicos da Apito de Mestre cantam e tocam percussão na festa",
+      "width": 1600,
+      "height": 1200
+    }
+  },
+  "/estrutura-audiovisual/": {
+    "cover": {
+      "src": "/acervo/72bc7c1c36c2983d5f82a1be.webp",
+      "alt": "Palco com telões e iluminação diante das fileiras de uma plenária corporativa",
+      "width": 1080,
+      "height": 608
+    },
+    "section0": {
+      "src": "/media/fotos/estrutura-audiovisual-section0-0fe0680b.webp",
+      "alt": "Mesa de som digital com controles e canais de áudio",
+      "width": 1600,
+      "height": 1200
+    },
+    "section10": {
+      "src": "/acervo/d48cc799ca6042346a30f88c.webp",
+      "alt": "Refletores azuis instalados em estrutura metálica de iluminação",
+      "width": 1440,
+      "height": 960
+    }
+  },
+  "/composicoes/": {
+    "cover": {
+      "src": "/media/fotos/composicoes-6f5b7e9f.webp",
+      "alt": "Participantes com papel e caneta trabalham em grupo com um facilitador da Apito",
+      "width": 1600,
+      "height": 1067
+    },
+    "section10": {
+      "src": "/media/fotos/composicoes-section10-1bdb9054.webp",
+      "alt": "Gravação de voz em estúdio com fones e microfone",
+      "width": 1200,
+      "height": 1600
+    }
+  },
+  "/evento-corporativo/": {
+    "cover": {
+      "src": "/media/fotos/evento-corporativo-7a6820bf.webp",
+      "alt": "Equipe toca instrumentos de percussão em conjunto durante uma convenção",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/produto-de-midia/": {
+    "cover": {
+      "src": "/media/fotos/produto-de-midia-46661894.webp",
+      "alt": "Bateria da Apito diante da câmera em uma produção ao ar livre",
+      "width": 1080,
+      "height": 720
+    }
+  },
+  "/dj-profissional-som-e-luz/": {
+    "cover": {
+      "src": "/acervo/0f4c6026f3bb099763df03fd.webp",
+      "alt": "DJ ajusta a controladora sob a iluminação da festa",
+      "width": 1400,
+      "height": 933
+    }
+  },
+  "/": {
+    "preview": {
+      "src": "/media/fotos/inicio-preview-96f5e480.webp",
+      "alt": "Plateia durante uma convenção de vendas",
+      "width": 1600,
+      "height": 900
+    },
+    "training": {
+      "src": "/media/fotos/inicio-training-62673116.webp",
+      "alt": "Participantes experimentam tamborins durante a dinâmica",
+      "width": 1600,
+      "height": 1067
+    },
+    "speaker": {
+      "src": "/media/fotos/inicio-speaker-9bf951bf.webp",
+      "alt": "Anselmo conduz uma atividade com os dois braços erguidos",
+      "width": 1600,
+      "height": 1067
+    },
+    "shows": {
+      "src": "/media/fotos/inicio-shows-6866713a.webp",
+      "alt": "Apresentação de samba no palco iluminado",
+      "width": 1600,
+      "height": 1067
+    },
+    "corporate": {
+      "src": "/media/fotos/inicio-corporate-6cda064a.webp",
+      "alt": "Percussionistas no palco de uma convenção",
+      "width": 1600,
+      "height": 1067
+    },
+    "portrait": {
+      "src": "/media/fotos/inicio-portrait-4d984ac8.webp",
+      "alt": "Anselmo Xavier segura a aba do chapéu nas arquibancadas",
+      "width": 1600,
+      "height": 1066
+    },
+    "dynamic": {
+      "src": "/media/fotos/inicio-dynamic-99e510ef.webp",
+      "alt": "Facilitador conduz dois grupos de percussionistas no deque",
+      "width": 1600,
+      "height": 1067
+    },
+    "talk": {
+      "src": "/media/fotos/inicio-talk-989ba6a3.webp",
+      "alt": "Palestrante interage com o grupo no palco",
+      "width": 1600,
+      "height": 1067
+    },
+    "building": {
+      "src": "/media/fotos/inicio-building-2ca05c72.webp",
+      "alt": "Equipe reunida em roda com instrumentos ao ar livre",
+      "width": 1600,
+      "height": 1067
+    },
+    "leadership": {
+      "src": "/media/fotos/inicio-leadership-4c2ae427.webp",
+      "alt": "Anselmo conversa com a equipe durante o treinamento",
+      "width": 1600,
+      "height": 1067
+    },
+    "workshop": {
+      "src": "/media/fotos/inicio-workshop-932bf918.webp",
+      "alt": "Participante experimenta as baquetas do tambor",
+      "width": 1600,
+      "height": 1067
+    },
+    "music": {
+      "src": "/media/fotos/inicio-music-7f53fd7d.webp",
+      "alt": "Músicos de vermelho e branco tocam cavaquinho no palco",
+      "width": 1600,
+      "height": 1067
+    },
+    "moment1": {
+      "src": "/media/fotos/inicio-moment1-cdb412f0.webp",
+      "alt": "Participante toca chocalho com o grupo",
+      "width": 1280,
+      "height": 853
+    },
+    "moment2": {
+      "src": "/media/fotos/inicio-moment2-23c8600f.webp",
+      "alt": "Show com iluminação verde e plateia em pé",
+      "width": 1600,
+      "height": 1067
+    },
+    "moment3": {
+      "src": "/media/fotos/inicio-moment3-58609b9a.webp",
+      "alt": "Porta-bandeira apresenta o pavilhão no jardim",
+      "width": 1080,
+      "height": 720
+    },
+    "moment4": {
+      "src": "/media/fotos/inicio-moment4-8683cd46.webp",
+      "alt": "Ritmistas reunidos diante das caixas da Apito",
+      "width": 1600,
+      "height": 1280
+    }
+  },
+  "/quem-somos/": {
+    "session": {
+      "src": "/media/fotos/quem-somos-session-d629cc98.webp",
+      "alt": "Anselmo fala ao microfone em encontro com a equipe",
+      "width": 1024,
+      "height": 683
+    }
+  },
+  "/palestras/": {
+    "cover": {
+      "src": "/media/fotos/palestras-95e9208d.webp",
+      "alt": "Anselmo caminha entre os participantes da palestra",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/palestra-motivacional-para-empresas/": {
+    "cover": {
+      "src": "/media/fotos/palestra-motivacional-para-empresas-8a2005f1.webp",
+      "alt": "Anselmo Xavier no palco de uma palestra empresarial",
+      "width": 1600,
+      "height": 1067
+    },
+    "section4": {
+      "src": "/media/fotos/palestra-motivacional-para-empresas-section4-1408c35d.webp",
+      "alt": "Palestrante de óculos em conversa com os participantes",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/mestre-anselmo-xavier-palestrante/": {
+    "cover": {
+      "src": "/media/fotos/mestre-anselmo-xavier-palestrante-344ab99b.webp",
+      "alt": "Anselmo Xavier de headset durante uma apresentação",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/treinamento-com-samba-para-equipes/": {
+    "cover": {
+      "src": "/media/fotos/treinamento-com-samba-para-equipes-5b02efa0.webp",
+      "alt": "Equipe toca percussão ao ar livre com a Apito",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/dinamica-team-building-com-bateria-de-escola-de-samba/": {
+    "cover": {
+      "src": "/media/fotos/dinamica-team-building-com-bateria-de-escola-5d54f15f.webp",
+      "alt": "Instrutor de percussão dá o sinal para a entrada do grupo",
+      "width": 1600,
+      "height": 1067
+    },
+    "story": {
+      "src": "/media/fotos/dinamica-team-building-com-bateria-de-escola-story-87d7099a.webp",
+      "alt": "Equipe em formação no gramado para uma dinâmica de percussão",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/contato/": {
+    "cover": {
+      "src": "/media/experiencia.webp",
+      "alt": "Facilitador diante do público na sala de treinamento",
+      "width": 1500,
+      "height": 1000
+    }
+  },
+  "/treinamentos/": {
+    "format1": {
+      "src": "/media/fotos/treinamentos-format1-662b6827.webp",
+      "alt": "Participantes tocam tamborins em equipe",
+      "width": 1600,
+      "height": 1067
+    },
+    "format2": {
+      "src": "/media/fotos/treinamentos-format2-3bf389ab.webp",
+      "alt": "Participante acompanha a batida com palmas",
+      "width": 1600,
+      "height": 1067
+    },
+    "format3": {
+      "src": "/media/fotos/treinamentos-format3-f1662e86.webp",
+      "alt": "Palestrante de paletó azul fala ao microfone",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/shows/": {
+    "cover": {
+      "src": "/media/fotos/shows-4dc1ec4a.webp",
+      "alt": "Passistas de escola de samba no palco sob luzes coloridas",
+      "width": 1600,
+      "height": 1068
+    },
+    "format1": {
+      "src": "/media/fotos/shows-format1-e7bbdc09.webp",
+      "alt": "Roda de samba com músicos de branco e instrumentos de cordas",
+      "width": 1600,
+      "height": 1067
+    },
+    "format2": {
+      "src": "/media/fotos/shows-format2-f7a91c0e.webp",
+      "alt": "Ritmista de vermelho e branco toca com a bateria",
+      "width": 1600,
+      "height": 1067
+    },
+    "format3": {
+      "src": "/media/fotos/shows-format3-1278247f.webp",
+      "alt": "Artistas se apresentam no palco com iluminação cênica",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/eventos/": {
+    "format1": {
+      "src": "/media/fotos/eventos-format1-c9d67b97.webp",
+      "alt": "Palestrante no centro de uma roda de participantes",
+      "width": 1600,
+      "height": 1067
+    },
+    "format2": {
+      "src": "/acervo/b74147cb4a63d17ea2cacf82.webp",
+      "alt": "Bateria no palco de um evento com telão",
+      "width": 1440,
+      "height": 960
+    },
+    "format3": {
+      "src": "/media/fotos/eventos-format3-2b82e35b.webp",
+      "alt": "Porta-bandeira apresenta o pavilhão personalizado para a marca",
+      "width": 1600,
+      "height": 1067
+    },
+    "story": {
+      "src": "/media/fotos/eventos-story-82b2f83a.webp",
+      "alt": "Mestre-sala e porta-bandeira se apresentam em um salão",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/nr-1-e-saude-mental-no-trabalho-como-empresas-podem-criar-experiencias-de-bem-estar-e-pertencimento/": {
+    "cover": {
+      "src": "/acervo/a064d2b3085fb1d28ec08bd2.webp",
+      "alt": "Grupo conversa e escreve ideias em uma mesa de trabalho",
+      "width": 1024,
+      "height": 683
+    }
+  },
+  "/lideranca-e-suas-dificuldades-aprendizados-da-convencao-da-positron-stoneridge-em-campinas/": {
+    "cover": {
+      "src": "/media/fotos/lideranca-e-suas-dificuldades-aprendizados-da-convencao-38a55e51.webp",
+      "alt": "Palestrante ouve os participantes durante a conversa",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/quanto-custa-contratar-uma-roda-de-samba-veja-os-valores/": {
+    "cover": {
+      "src": "/media/fotos/quanto-custa-contratar-uma-roda-de-samba-53f5a53d.webp",
+      "alt": "Conjunto de samba com violão, cavaquinho e percussão",
+      "width": 1600,
+      "height": 1200
+    }
+  },
+  "/atracoes-para-festas-corporativas-saiba-aqui-como-escolher/": {
+    "cover": {
+      "src": "/media/fotos/atracoes-para-festas-corporativas-saiba-aqui-como-6f2f53fc.webp",
+      "alt": "Apresentação de samba com figurinos vermelhos e brancos",
+      "width": 1600,
+      "height": 1068
+    }
+  },
+  "/o-crescimento-dos-eventos-mice-no-brasil-e-o-que-isso-muda-para-empresas-que-querem-gerar-conexao-e-resultado/": {
+    "cover": {
+      "src": "/acervo/44147faa1118b41bf44f2373.webp",
+      "alt": "Plenária com palco e telões montados para encontro de negócios",
+      "width": 1440,
+      "height": 960
+    }
+  },
+  "/como-transformar-convencoes-corporativas-em-experiencias-memoraveis-para-o-publico-corporativo/": {
+    "cover": {
+      "src": "/media/fotos/como-transformar-convencoes-corporativas-em-experiencias-memoraveis-804dd22d.webp",
+      "alt": "Palestrante e participantes em um grande auditório",
+      "width": 1600,
+      "height": 900
+    }
+  },
+  "/integracao-pos-onboarding-dinamicas-criativas-para-acelerar-conexao-entre-colaboradores/": {
+    "section5": {
+      "src": "/media/fotos/integracao-pos-onboarding-dinamicas-criativas-para-acelerar-section5-c08b7c79.webp",
+      "alt": "Participantes se reúnem para atividade de integração ao ar livre",
+      "width": 1080,
+      "height": 720
+    }
+  },
+  "/samba-e-escuta-ativa-o-que-a-musica-ensina-sobre-comunicacao-entre-times/": {
+    "section2": {
+      "src": "/media/fotos/samba-e-escuta-ativa-o-que-a-section2-6d570c0f.webp",
+      "alt": "Instrumentos de percussão organizados antes do ensaio",
+      "width": 1600,
+      "height": 1067
+    },
+    "section4": {
+      "src": "/media/fotos/samba-e-escuta-ativa-o-que-a-section4-ce5ac0fb.webp",
+      "alt": "Facilitador trabalha o ritmo com participantes de camiseta azul",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/protagonismo-no-trabalho-como-despertar-colaboradores-mais-participativos-e-engajados/": {
+    "section12": {
+      "src": "/media/fotos/protagonismo-no-trabalho-como-despertar-colaboradores-mais-section12-7e4920e4.webp",
+      "alt": "Participante se levanta para compartilhar uma ideia durante o encontro",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/endomarketing-com-musica-ideias-para-engajar-equipes-em-eventos-internos-e-fortalecer-a-cultura/": {
+    "cover": {
+      "src": "/media/fotos/endomarketing-com-musica-ideias-para-engajar-equipes-170de956.webp",
+      "alt": "Condução de dinâmica musical com a equipe no palco",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/comunicacao-interna-nas-empresas-como-experiencias-musicais-aproximam-equipes/": {
+    "cover": {
+      "src": "/media/fotos/comunicacao-interna-nas-empresas-como-experiencias-musicais-da0fbde7.webp",
+      "alt": "Participante toca cavaquinho ao lado dos colegas",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/samba-na-gestao-de-pessoas/": {
+    "section0": {
+      "src": "/media/fotos/samba-na-gestao-de-pessoas-section0-d06dd508.webp",
+      "alt": "Participantes aprendem a tocar instrumentos da bateria em conjunto",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/treinamento-corporativo/": {
+    "cover": {
+      "src": "/media/fotos/treinamento-corporativo-c037950c.webp",
+      "alt": "Equipe ensaia em uma sala de treinamento com tambores",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/treinamento-atividade-vivencial-entenda-o-que-e-quando-usar-e-onde-contratar/": {
+    "cover": {
+      "src": "/media/fotos/treinamento-atividade-vivencial-entenda-o-que-e-742e42a4.webp",
+      "alt": "Participantes treinam juntos os movimentos da percussão",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/robo-led-animadores/": {
+    "cover": {
+      "src": "/media/fotos/robo-led-animadores-ff9fac8a.webp",
+      "alt": "Público de braços erguidos sob luzes de festa",
+      "width": 1600,
+      "height": 1200
+    }
+  },
+  "/a-escola-de-samba-para-evento-um-acontecimento-unico/": {
+    "cover": {
+      "src": "/media/fotos/a-escola-de-samba-para-evento-um-eb4aa73b.webp",
+      "alt": "Passistas se apresentam com a bateria em um salão",
+      "width": 1600,
+      "height": 1068
+    }
+  },
+  "/conheca-a-historia-do-chapeu/": {
+    "cover": {
+      "src": "/media/fotos/conheca-a-historia-do-chapeu-b5a28651.webp",
+      "alt": "Mestre de bateria com chapéu branco de faixa vermelha",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/conheca-a-historia-do-apito-e-suas-curiosidades/": {
+    "cover": {
+      "src": "/media/fotos/conheca-a-historia-do-apito-e-suas-fac74dbb.webp",
+      "alt": "Mestre dá o sinal de entrada com o apito",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/mentoria-com-anselmo-xavier/": {
+    "cover": {
+      "src": "/media/fotos/mentoria-com-anselmo-xavier-64f60861.webp",
+      "alt": "Anselmo Xavier em conversa ao microfone",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/atividade-vivencial-e-palestras-motivacionais-para-empresas/": {
+    "cover": {
+      "src": "/media/fotos/atividade-vivencial-e-palestras-motivacionais-para-empresas-6afc176d.webp",
+      "alt": "Facilitador de branco conduz o exercício no salão",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/pavilhao-personalizado-2/": {
+    "cover": {
+      "src": "/media/fotos/pavilhao-personalizado-2-fcc5ed60.webp",
+      "alt": "Casal exibe bandeira personalizada no campo",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/pavilhao-personalizado/": {
+    "cover": {
+      "src": "/media/fotos/pavilhao-personalizado-b5a81c13.webp",
+      "alt": "Pavilhão com a marca da empresa em uma apresentação de samba",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/composicao-de-jingles-e-spots-personalizados/": {
+    "cover": {
+      "src": "/media/fotos/composicao-de-jingles-e-spots-personalizados-dea9f1fe.webp",
+      "alt": "Conversa em mesa com microfones no estúdio",
+      "width": 1200,
+      "height": 1600
+    }
+  },
+  "/desenvolvimento-de-pessoas-o-que-o-carnaval-pode-ensinar-ao-seu-negocio/": {
+    "cover": {
+      "src": "/media/fotos/desenvolvimento-de-pessoas-o-que-o-carnaval-dfc125cd.webp",
+      "alt": "Instrutor conduz o ritmo com a equipe ao fundo",
+      "width": 1280,
+      "height": 853
+    }
+  },
+  "/crie-metodo-gere-experiencia-e-ganhe-energia/": {
+    "cover": {
+      "src": "/media/fotos/crie-metodo-gere-experiencia-e-ganhe-energia-50d7bad4.webp",
+      "alt": "Colegas debatem a atividade em uma mesa na área externa",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/bateria-show-de-escola-de-samba-para-festa-precisa-de-um-spalla/": {
+    "cover": {
+      "src": "/media/fotos/bateria-show-de-escola-de-samba-para-23e8b7e9.webp",
+      "alt": "Bateria, surdo e microfones prontos no palco",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/entretenimento-para-festas/": {
+    "cover": {
+      "src": "/media/fotos/entretenimento-para-festas-c8ebc089.webp",
+      "alt": "Convidada dança com uma passista de escola de samba",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/vai-organizar-um-reveillon-veja-dicas-para-preparar-a-virada/": {
+    "cover": {
+      "src": "/media/fotos/vai-organizar-um-reveillon-veja-dicas-para-df4cb730.webp",
+      "alt": "Público assiste ao palco iluminado à noite",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/melhores-atracoes-para-eventos-corporativos-no-fim-de-ano/": {
+    "cover": {
+      "src": "/media/fotos/melhores-atracoes-para-eventos-corporativos-no-fim-dfb5e106.webp",
+      "alt": "Músicos no palco com instrumentos de percussão",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/como-planejar-seu-show-corporativo/": {
+    "cover": {
+      "src": "/media/fotos/como-planejar-seu-show-corporativo-61e5de42.webp",
+      "alt": "Auditório iluminado antes do início do show",
+      "width": 1600,
+      "height": 1200
+    }
+  },
+  "/festa-de-despedida-de-solteiro/": {
+    "cover": {
+      "src": "/media/fotos/festa-de-despedida-de-solteiro-deec4ddb.webp",
+      "alt": "Grupo musical anima uma festa intimista",
+      "width": 1600,
+      "height": 1066
+    }
+  },
+  "/contratar-bateria-show-eventos/": {
+    "cover": {
+      "src": "/media/fotos/contratar-bateria-show-eventos-bfd9af48.webp",
+      "alt": "Bateria da Apito se apresenta entre os convidados",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/noivas-qual-e-o-papel-do-homem-antes-e-apos-a-festa-de-casamento/": {
+    "cover": {
+      "src": "/media/fotos/noivas-qual-e-o-papel-do-homem-a79c3f2f.webp",
+      "alt": "Noivo comemora na festa de casamento",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/precificacao-do-show-da-apito-de-mestre/": {
+    "cover": {
+      "src": "/media/fotos/precificacao-do-show-da-apito-de-mestre-694d6440.webp",
+      "alt": "Vista do palco com músicos e equipe de apoio",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/musica-e-atracao-para-festa-banda-dj-ou-escola-de-samba/": {
+    "cover": {
+      "src": "/media/fotos/musica-e-atracao-para-festa-banda-dj-5a3d59af.webp",
+      "alt": "Grupo de samba em uma festa de salão",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/por-que-meu-buffet-nao-aceita-shows-de-escola-de-samba/": {
+    "cover": {
+      "src": "/media/fotos/por-que-meu-buffet-nao-aceita-shows-339a348c.webp",
+      "alt": "Bateria e convidados ocupam o salão da festa",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/instrumentos-de-uma-bateria-de-escola-de-samba/": {
+    "cover": {
+      "src": "/media/fotos/instrumentos-de-uma-bateria-de-escola-de-999e7842.webp",
+      "alt": "Surdos dispostos na sala de ensaio",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/melhores-atracoes-para-formaturas/": {
+    "cover": {
+      "src": "/media/fotos/melhores-atracoes-para-formaturas-a5d3bfdf.webp",
+      "alt": "Palco e pista de dança iluminada em festa de formatura",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/como-planejar-um-evento-corporativo/": {
+    "cover": {
+      "src": "/media/fotos/como-planejar-um-evento-corporativo-de0f7a5c.webp",
+      "alt": "Marcas no piso indicam as posições dos participantes",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/musicas-para-festa-de-debutante/": {
+    "cover": {
+      "src": "/media/fotos/musicas-para-festa-de-debutante-686e7a09.webp",
+      "alt": "Par de dançarinos no alto de uma escadaria",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/alegria-show-de-samba/": {
+    "cover": {
+      "src": "/media/fotos/alegria-show-de-samba-22eed306.webp",
+      "alt": "Passista de escola de samba interage com o público",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/quem-nao-gosta-de-samba/": {
+    "cover": {
+      "src": "/media/fotos/quem-nao-gosta-de-samba-263fb2e7.webp",
+      "alt": "Sambista canta e sorri no meio da festa",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/o-que-e-sambas-de-raiz/": {
+    "cover": {
+      "src": "/media/fotos/o-que-e-sambas-de-raiz-5729e474.webp",
+      "alt": "Músicos de chapéu branco tocam samba no palco",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/festa-de-debutante-tematica/": {
+    "cover": {
+      "src": "/media/fotos/festa-de-debutante-tematica-1a2af54e.webp",
+      "alt": "Casal em traje temático com instrumento de percussão",
+      "width": 1600,
+      "height": 1200
+    }
+  },
+  "/o-samba-raiz-sua-historia-e-porque-esse-ritmo-tem-tudo-a-ver-com-sua-celebracao/": {
+    "cover": {
+      "src": "/media/fotos/o-samba-raiz-sua-historia-e-porque-7fcd377e.webp",
+      "alt": "Instrumento com o símbolo da Apito de Mestre junto à janela",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/como-planejar-e-executar-uma-estrategia-de-eventos-eficiente/": {
+    "cover": {
+      "src": "/media/fotos/como-planejar-e-executar-uma-estrategia-de-cc28717c.webp",
+      "alt": "Posições de uma dinâmica assinaladas em um salão",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/como-organizar-um-show-corporativo-um-guia-pratico-para-nao-errar/": {
+    "cover": {
+      "src": "/media/fotos/como-organizar-um-show-corporativo-um-guia-79b1c038.webp",
+      "alt": "Organizadores e músicos reunidos antes da apresentação",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/uma-festa-de-verdade/": {
+    "cover": {
+      "src": "/media/fotos/uma-festa-de-verdade-bee3f83d.webp",
+      "alt": "Participantes seguem os músicos pelo salão",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/casamento-ex-bbb-elieser-ambrosio/": {
+    "cover": {
+      "src": "/acervo/674b52d3fa0e8345ca7befed.webp",
+      "alt": "Decoração de uma cerimônia de casamento ao ar livre",
+      "width": 1024,
+      "height": 683
+    }
+  },
+  "/recepcao-welcome-to-brazil/": {
+    "cover": {
+      "src": "/media/fotos/recepcao-welcome-to-brazil-a732e396.webp",
+      "alt": "Músicos da Apito recebem o público na entrada da festa",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/atracoes-para-eventos-corporativos/": {
+    "cover": {
+      "src": "/media/fotos/atracoes-para-eventos-corporativos-bb9869ea.webp",
+      "alt": "Bateria com tambores diante do painel de um evento",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/convencao-de-vendas-em-resort-roteiro-de-producao/": {
+    "cover": {
+      "src": "/media/fotos/convencao-de-vendas-em-resort-roteiro-de-474d1b1f.webp",
+      "alt": "Auditório cheio em convenção empresarial",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/treinamento-de-lideranca-com-samba/": {
+    "cover": {
+      "src": "/media/fotos/treinamento-de-lideranca-com-samba-550f127e.webp",
+      "alt": "Mestre de bateria orienta os participantes em semicírculo",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/problemas-de-equipe-e-lideranca/": {
+    "cover": {
+      "src": "/media/fotos/problemas-de-equipe-e-lideranca-6fc5a246.webp",
+      "alt": "Instrutor dá o sinal de entrada ao ar livre",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "/lp-treinamento-com-bateria/": {
+    "cover": {
+      "src": "/media/fotos/lp-treinamento-com-bateria-3f19b4f1.webp",
+      "alt": "Participantes erguem os braços ao final da dinâmica de bateria",
+      "width": 1600,
+      "height": 1067
+    }
+  }
+}

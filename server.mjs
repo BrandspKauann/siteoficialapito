@@ -1,3 +1,4 @@
+import {applyPhotos,photosFor} from './fotografias.mjs';
 import http from 'node:http';
 import {readFileSync,existsSync,statSync,createReadStream} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -42,6 +43,7 @@ for(const p of [homepage,contact,blog,directory,...Object.entries(groups).map(([
   map.set(p.path,{...map.get(p.path),...p});
 }
 const pages=[...map.values()];
+for(const page of pages)applyPhotos(page);
 const podcastSeed=podcastCatalog(map.get('/podcast/'));
 const podcast=(indexable||process.env.APITO_PODCAST_LIVE==='1')?createPodcastCache(podcastSeed,fetch,Date.now,readArchive):async()=>podcastSeed;
 const redirectsFile=path.join(root,'data/redirects.json');
@@ -74,19 +76,20 @@ map.get(blog.path).services=blogIndex.filter(p=>!isPost(p)&&!p.noindex);
 const xmlHead='<?xml version="1.0" encoding="UTF-8"?>';
 const sitemaps=new Map();
 for(const page of pages.filter(p=>!p.noindex)){const name=page.sitemap||'page-sitemap.xml';if(!sitemaps.has(name))sitemaps.set(name,[]);sitemaps.get(name).push(page);}
-const imageFile=path.join(root,'data/image-sitemap.json');
-const pictures=existsSync(imageFile)?JSON.parse(readFileSync(imageFile,'utf8').replace(/^\uFEFF/,'')):{};
-// Publicamos no sitemap as imagens recuperadas e as novas fotografias da Apito.
-for(const [key,urls] of Object.entries(pictures)){
-  pictures[key]=[...new Set(urls.map(url=>assetMap[url]).filter(Boolean))];
-  if(!pictures[key].length)delete pictures[key];
+// Index only photographs actually displayed in a page's own content.
+const pictures={};
+const localImage=src=>src?.startsWith('/media/')||src?.startsWith('/acervo/')?src:assetMap[src];
+for(const page of pages){
+  const photo=photosFor(page.path);
+  const images=[photo.cover?.src || (isPost(page)?localImage(page.image):undefined),
+    ...(page.sections||[]).map(s=>localImage(s.image))].filter(Boolean);
+  if(images.length)pictures[page.path]=[...new Set(images)];
 }
-for(const g of guias){
-  if(assetMap[g.image])pictures[g.path]=[assetMap[g.image]];
-}
-pictures['/']=[...new Set(['/media/capa-vivencia.webp','/media/experiencia.webp','/media/shows.webp','/media/eventos.webp',...(pictures['/']||[])])];
+pictures['/']=['/media/capa-vivencia.webp','/media/capa-ritmo.webp','/media/capa-palco.webp','/media/capa-encontro.webp',
+  ...Object.values(photosFor('/')).map(f=>f.src),'/media/samba-ritmo.jpg','/media/samba-chocalho.jpg','/media/samba-tambor.jpg'];
 pictures['/quem-somos/']=aboutImages;
-for(const [route,guide] of Object.entries(serviceGuides))pictures[route]=guideImages(guide);
+pictures['/podcast/']=['/media/palestras.webp'];
+for(const [route,guide] of Object.entries(serviceGuides))pictures[route]=guideImages(guide,photosFor(route));
 const abs=pathname=>new URL(pathname,origin).href;
 const day=d=>/^\d{4}-\d{2}-\d{2}/.test(d||'')?d.slice(0,10):'';
 const db=hosted ? null : openLeads(process.env.APITO_LEAD_DIR||path.join(root,'.local'));
@@ -100,8 +103,7 @@ function doc(p,body,canonicalPath=p.path){
   const org={'@type':'Organization','@id':id,name:'Apito de Mestre',url:abs('/'),logo:abs('/media/logo.webp'),telephone:'+5511978426658',email:'contato@apitodemestre.com.br',sameAs:['https://www.instagram.com/apitodemestre/','https://www.youtube.com/ApitodeMestre','https://www.linkedin.com/company/apito-de-mestre-entretenimento/']};
   const primary={'@type':p.path==='/contato/'?'ContactPage':p.path==='/quem-somos/'?'AboutPage':p.type==='blog'||p.type==='hub'||['category','author','tag'].includes(p.type)?'CollectionPage':'WebPage','@id':url+'#pagina',url,name:p.title,description:desc,inLanguage:'pt-BR',isPartOf:{'@id':web['@id']}};
   const guide=serviceGuides[p.path];
-  const image=abs(guide ? '/media/'+guide.heroImage : p.path==='/' ? '/media/apito-de-mestre-social.jpg' :
-    p.path==='/quem-somos/' ? '/media/quem-vivencia.webp' : assetMap[p.image]||'/media/hero.webp');
+  const image=abs(p.path==='/'?'/media/apito-de-mestre-social.jpg':pictures[p.path]?.[0]||'/media/apito-de-mestre-social.jpg');
   const graph=[org,web,primary];
   const isEditorial=isPost(p)||p.path===blog.path;
   const stylesheets=p.path==='/podcast/' ? ['podcast.css'] : guide ? ['quem-somos.css','guias-servicos.css'] : p.path==='/quem-somos/' ? ['quem-somos.css'] : isEditorial ? ['editorial.css'] : [];

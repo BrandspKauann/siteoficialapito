@@ -1,3 +1,5 @@
+import {photosFor,photoTag} from './fotografias.mjs';
+const homePhotos=photosFor('/');
 import videoCatalog from './data/videos.json' with {type:'json'};
 import {esc,services} from './catalog.mjs';
 
@@ -22,10 +24,10 @@ const primaryLinks = [
 ];
 
 const experiences = [
-  {label:'Treinamentos', title:'Team building com bateria', summary:'Na prática, cada participante assume um instrumento. Escuta, comunicação e colaboração ganham ritmo quando o grupo começa a tocar junto.', url:'/dinamica-team-building-com-bateria-de-escola-de-samba/', image:'experiencia.webp', alt:'Participantes de uma experiência musical da Apito de Mestre'},
-  {label:'Palestras', title:'Liderança que se ouve na prática', summary:'Anselmo Xavier leva a experiência de conduzir uma bateria para o palco e convida a equipe a refletir sobre liderança e trabalho em conjunto.', url:palestra, image:'hero.webp', alt:'Encontro com a equipe da Apito de Mestre'},
-  {label:'Shows', title:'Bateria de escola de samba', summary:'A força da percussão e do samba chega à sua festa. A formação artística acompanha o espaço, o público e o momento do evento.', url:'/bateria-escola-de-samba/', image:'shows.webp', alt:'Apresentação musical da Apito de Mestre'},
-  {label:'Eventos corporativos', title:'Música para encontros de empresa', summary:'Da convenção de vendas à confraternização, a Apito combina vivências musicais, atrações e estrutura para o seu encontro.', url:'/eventos/', image:'eventos.webp', alt:'Evento da Apito de Mestre'}
+  {label:'Treinamentos', title:'Team building com bateria', summary:'Na prática, cada participante assume um instrumento. Escuta, comunicação e colaboração ganham ritmo quando o grupo começa a tocar junto.', url:'/dinamica-team-building-com-bateria-de-escola-de-samba/', photo:homePhotos.training},
+  {label:'Palestras', title:'Liderança que se ouve na prática', summary:'Anselmo Xavier leva a experiência de conduzir uma bateria para o palco e convida a equipe a refletir sobre liderança e trabalho em conjunto.', url:palestra, photo:homePhotos.speaker},
+  {label:'Shows', title:'Bateria de escola de samba', summary:'A força da percussão e do samba chega à sua festa. A formação artística acompanha o espaço, o público e o momento do evento.', url:'/bateria-escola-de-samba/', photo:homePhotos.shows},
+  {label:'Eventos corporativos', title:'Música para encontros de empresa', summary:'Da convenção de vendas à confraternização, a Apito combina vivências musicais, atrações e estrutura para o seu encontro.', url:'/eventos/', photo:homePhotos.corporate}
 ];
 
 function brand() {
@@ -71,7 +73,7 @@ const partners = [
 ];
 function experienceCard(x,i) {
   return `<article id="ap-panel-${i}" class="ap-objective-panel"${i?' hidden':''} data-ap-panel="${i}" aria-labelledby="ap-goal-${i}">
-   <img loading="lazy" width="960" height="560" src="/media/${x.image}" alt="${x.alt}">
+   ${photoTag(x.photo)}
    <div class="ap-panel-caption"><div><h3>${x.title}</h3><p>${x.summary}</p></div><a href="${x.url}" aria-label="Conhecer a experiência: ${x.title}">${arrow}</a></div></article>`;
 }
 
@@ -82,12 +84,12 @@ const answers = [
 ];
 export const homeFaq=answers;
 const formats = [
-  ['Dinâmica com samba e liderança','Uma bateria em formação põe à prova a escuta do grupo. Cada pessoa descobre como a sua entrada muda o som de todos.','treinamentos.webp','/atividade-dinamica-bateria-escola-de-samba/'],
-  ['Palestra motivacional e atividade vivencial','Da conversa com Anselmo à prática com o time.','palestras.webp','/atividade-vivencial/'],
-  ['Team building musical','Integração ao som dos instrumentos de uma escola de samba.','batucada.webp','/dinamicas-de-grupo-o-poder-da-bateria-de-escola-de-samba-no-team-building/'],
-  ['Treinamento de líderes','Uma vivência para quem orienta e dá o compasso à equipe.','experiencia.webp','/treinamento-corporativo-com-escola-de-samba/'],
-  ['Workshop Ritmo da Equipe','Percussão e colaboração para aproximar pessoas.','convencao.webp','/motive-sua-gestao-com-a-nossa-ferramenta-samba/'],
-  ['Música para festas e eventos','Bandas, shows e samba para compor a programação da festa.','shows.webp','/shows-de-samba-bandas-e-musicas-para-eventos/']
+  ['Dinâmica com samba e liderança','Uma bateria em formação põe à prova a escuta do grupo. Cada pessoa descobre como a sua entrada muda o som de todos.',homePhotos.dynamic,'/atividade-dinamica-bateria-escola-de-samba/'],
+  ['Palestra motivacional e atividade vivencial','Da conversa com Anselmo à prática com o time.',homePhotos.talk,'/atividade-vivencial/'],
+  ['Team building musical','Integração ao som dos instrumentos de uma escola de samba.',homePhotos.building,'/dinamicas-de-grupo-o-poder-da-bateria-de-escola-de-samba-no-team-building/'],
+  ['Treinamento de líderes','Uma vivência para quem orienta e dá o compasso à equipe.',homePhotos.leadership,'/treinamento-corporativo-com-escola-de-samba/'],
+  ['Workshop Ritmo da Equipe','Percussão e colaboração para aproximar pessoas.',homePhotos.workshop,'/motive-sua-gestao-com-a-nossa-ferramenta-samba/'],
+  ['Música para festas e eventos','Bandas, shows e samba para compor a programação da festa.',homePhotos.music,'/shows-de-samba-bandas-e-musicas-para-eventos/']
 ];
 const journal = [
   ['Liderança','O que um exercício de escuta na bateria ensina à equipe','/lideranca-na-bateria-exercicios-de-escuta-para-equipes/'],
@@ -95,7 +97,7 @@ const journal = [
   ['Música ao vivo','Roda de samba ou bateria: qual combina com o evento?','/roda-de-samba-ou-bateria-como-escolher-para-o-evento/']
 ];
 function formatLink([title,description,image,url],i) {
-  return `<a href="${url}" class="ap-format${i === 0 ? ' ap-format-feature' : ''}"><img src="/media/${image}" alt="" loading="lazy" width="660" height="490"><div class="ap-format-copy"><h3>${title}</h3><p>${description}</p></div>${arrow}</a>`;
+  return `<a href="${url}" class="ap-format${i === 0 ? ' ap-format-feature' : ''}">${photoTag(image)}<div class="ap-format-copy"><h3>${title}</h3><p>${description}</p></div>${arrow}</a>`;
 }
 function formatAndJournal() {
   return `<section class="ap-wrap ap-formats" aria-labelledby="ap-formats-title"><h2 id="ap-formats-title">Nossos treinamentos<br>e <em>shows.</em></h2>
@@ -106,12 +108,7 @@ function formatAndJournal() {
       <a class="ap-journal-all" href="/blog/">Ver todos os artigos ${arrow}</a></div>
       <div class="ap-journal-list">${journal.map(([kind,title,url])=>`<a href="${url}"><div><small>${kind}</small><h3>${title}</h3></div>${arrow}</a>`).join('')}</div></div></section>`;
 }
-const photos = [
-  ['treinamentos.webp','A equipe em uma vivência musical'],
-  ['convencao.webp','Encontro de convenção'],
-  ['batucada.webp','A percussão da Apito'],
-  ['equipe.webp','Artistas da Apito de Mestre']
-];
+const photos = [1,2,3,4].map(i=>homePhotos['moment'+i]);
 export function home(episodes=videoCatalog.podcast) {
   return `${header(true)}<main id="conteudo" class="ap-home">
     <section class="ap-hero" aria-labelledby="ap-hero-title">
@@ -125,7 +122,7 @@ export function home(episodes=videoCatalog.podcast) {
           <div class="ap-hero-actions"><a class="ap-primary" href="/contato/">Planeje seu evento ${arrow}</a>
           <a class="ap-experience-link" href="https://www.youtube.com/watch?v=JxcAdESNdJM" data-ap-video="JxcAdESNdJM" data-ap-title="Team building com bateria — Algar">${play} Veja a experiência</a></div>
         </div>
-        <a class="ap-peek" href="https://www.youtube.com/watch?v=Lb9Hkzdg9fg" data-ap-video="Lb9Hkzdg9fg" data-ap-title="Convenção de vendas da Algar"><img src="/media/equipe.webp" alt="" width="360" height="170"><span>${play} A energia de estar junto</span></a>
+        <a class="ap-peek" href="https://www.youtube.com/watch?v=Lb9Hkzdg9fg" data-ap-video="Lb9Hkzdg9fg" data-ap-title="Convenção de vendas da Algar">${photoTag(homePhotos.preview)}<span>${play} A energia de estar junto</span></a>
       </div>
     </section>
     <section class="ap-partners" aria-label="Empresas que aparecem no portfólio da Apito"><div class="ap-partner-list">
@@ -137,7 +134,7 @@ export function home(episodes=videoCatalog.podcast) {
       <div class="ap-goals" aria-label="Escolher experiência">${experiences.map((x,i)=>`<a href="${x.url}" id="ap-goal-${i}" data-ap-goal="${i}" class="${i?'':'is-active'}">${x.label}<span aria-hidden="true">↗</span></a>`).join('')}</div></div>
       <div class="ap-objective-media">${experiences.map(experienceCard).join('')}</div>
     </section>
-    <section class="ap-about"><div class="ap-wrap ap-about-grid"><figure><img loading="lazy" src="/media/anselmo.webp" alt="Anselmo Xavier, da Apito de Mestre" width="800" height="500"></figure>
+    <section class="ap-about"><div class="ap-wrap ap-about-grid"><figure>${photoTag(homePhotos.portrait)}</figure>
       <div><h2>Quem conduz<br>essa <em>batida.</em></h2><p>À frente da Apito de Mestre, Anselmo Xavier leva a experiência das escolas de samba para empresas, palcos e encontros de equipe.</p><a class="ap-text-link" href="/quem-somos/">Conheça a Apito ${arrow}</a></div>
     </div></section>
     ${formatAndJournal()}
@@ -153,7 +150,7 @@ export function home(episodes=videoCatalog.podcast) {
         <img loading="lazy" src="/media/samba-tambor.jpg" alt="Participante com tambor da Apito de Mestre na dinâmica da KOSTAL">
       </figure>
     </section>
-    <section class="ap-wrap ap-moments"><h2>Nos <em>eventos.</em></h2><div>${photos.map(([src,caption],i)=>`<a href="/media/${src}" data-ap-gallery="${i}" aria-label="Ampliar foto: ${caption}"><img loading="lazy" src="/media/${src}" alt="${caption}" width="520" height="390"><span aria-hidden="true">↗</span></a>`).join('')}</div></section>
+    <section class="ap-wrap ap-moments"><h2>Nos <em>eventos.</em></h2><div>${photos.map(({src,alt:caption},i)=>`<a href="${src}" data-ap-gallery="${i}" aria-label="Ampliar foto: ${caption}"><img loading="lazy" src="${src}" alt="${caption}" width="520" height="390"><span aria-hidden="true">↗</span></a>`).join('')}</div></section>
     <section class="ap-wrap ap-faq"><h2>Perguntas<br><em>frequentes.</em></h2><div>${answers.map(([q,a])=>`<details><summary>${q}<span aria-hidden="true">+</span></summary><p>${a}</p></details>`).join('')}</div></section>
     <section class="ap-cta"><div class="ap-wrap"><h2>Vamos planejar<br>seu <em>evento?</em></h2><a href="/contato/" class="ap-primary">Fale com a gente ${arrow}</a></div></section>
     <div class="ap-screens" id="videos-e-podcast"><div class="ap-wrap">

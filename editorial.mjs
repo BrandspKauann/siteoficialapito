@@ -34,9 +34,10 @@ function storyCover(post, media, priority = false) {
     (priority ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
 }
 
-function storyCard(post, media) {
-  return '<article class="ed-card"><a href="' + esc(post.path) + '"><div class="ed-card-image">' + storyCover(post, media) +
-    '</div><div class="ed-card-meta">' + meta(dateTag(post.published || post.updated), readingTime(post)) +
+function storyCard(post, media, showCover=true) {
+  const picture=showCover ? '<div class="ed-card-image">' + storyCover(post, media) + '</div>' : '';
+  return '<article class="ed-card"><a href="' + esc(post.path) + '">' + picture +
+    '<div class="ed-card-meta">' + meta(dateTag(post.published || post.updated), readingTime(post)) +
     '</div><h3>' + esc(post.title) + '</h3></a></article>';
 }
 
@@ -105,6 +106,6 @@ export function articleLayout(post, {media, related, breadcrumb, section, cta, a
     meta(author, date, readingTime(post)) + '</div></div><div class="ed-article-photo">' + storyCover(post, media, true) + '</div></header>' +
     '<div class="ed-reading-layout' + (toc ? '' : ' ed-no-toc') + '">' + toc + '<article class="ed-prose" aria-label="Texto do artigo">' + body +
     (topics.length ? '<nav class="ed-tags" aria-label="Temas do artigo">' + topics.map(t => '<a href="' + esc(t.path) + '">' + esc(t.title) + '</a>').join('') + '</nav>' : '') +
-    '</article></div>' + (stories.length ? '<section class="ed-related"><h2>Continue explorando</h2><div class="ed-grid">' + stories.map(p => storyCard(p, media)).join('') + '</div></section>' : '') +
+    '</article></div>' + (stories.length ? '<section class="ed-related"><h2>Continue explorando</h2><div class="ed-grid">' + stories.map(p => storyCard(p, media, false)).join('') + '</div></section>' : '') +
     '<a class="ed-back" href="/blog/">← Voltar ao blog</a>' + cta + '</div>';
 }
